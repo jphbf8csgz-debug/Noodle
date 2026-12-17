@@ -1,0 +1,2201 @@
+/* ==========================================================================
+   h_da Moodle Wrapper — Cleaned-Up Modern macOS Stylesheet (v2)
+   Target: https://lernen.h-da.de (Moodle 5.x / Boost Union / Bootstrap 5)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS (LIGHT & DARK)
+   -------------------------------------------------------------------------- */
+html[data-hda-clean="true"] {
+    --hda-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+    --hda-font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --hda-radius-xs: 6px;
+    --hda-radius-sm: 8px;
+    --hda-radius-md: 12px;
+    --hda-radius-lg: 16px;
+    --hda-radius-pill: 9999px;
+
+    --hda-nav-height: 52px;
+    --hda-transition: 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Light Theme (Crisp macOS Light) */
+html[data-hda-clean="true"][data-hda-theme="light"] {
+    --hda-bg-canvas: #f4f5f7;
+    --hda-bg-surface: #ffffff;
+    --hda-bg-elevated: #ffffff;
+    --hda-bg-subtle: #eff1f5;
+    --hda-bg-hover: #e5e8ef;
+    --hda-bg-active: rgba(0, 102, 204, 0.10);
+    --hda-bg-nav: rgba(255, 255, 255, 0.88);
+    --hda-bg-drawer: #f8f9fb;
+    --hda-bg-input: #ffffff;
+
+    --hda-text-primary: #14171f;
+    --hda-text-secondary: #535c6b;
+    --hda-text-muted: #788292;
+    --hda-text-on-accent: #ffffff;
+
+    --hda-border: rgba(15, 23, 42, 0.09);
+    --hda-border-strong: rgba(15, 23, 42, 0.17);
+
+    --hda-accent: #0066cc;
+    --hda-accent-hover: #0052a3;
+    --hda-accent-subtle: rgba(0, 102, 204, 0.10);
+    --hda-focus-ring: rgba(0, 102, 204, 0.28);
+
+    --hda-success: #15803d;
+    --hda-success-bg: rgba(21, 128, 61, 0.11);
+    --hda-warning: #b45309;
+    --hda-warning-bg: rgba(217, 119, 6, 0.12);
+    --hda-danger: #c81e1e;
+    --hda-danger-bg: rgba(200, 30, 30, 0.10);
+
+    --hda-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --hda-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.035);
+    --hda-shadow-md: 0 6px 24px rgba(15, 23, 42, 0.09), 0 1px 3px rgba(15, 23, 42, 0.05);
+    --hda-shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+
+    /* Bootstrap 5 variables */
+    --bs-primary: #0066cc;
+    --bs-primary-rgb: 0, 102, 204;
+    --bs-secondary: #535c6b;
+    --bs-secondary-rgb: 83, 92, 107;
+    --bs-info: #0066cc;
+    --bs-info-rgb: 0, 102, 204;
+    --bs-warning: #d97706;
+    --bs-warning-rgb: 217, 119, 6;
+    --bs-danger: #c81e1e;
+    --bs-danger-rgb: 200, 30, 30;
+    --bs-success: #15803d;
+    --bs-success-rgb: 21, 128, 61;
+
+    --bs-body-bg: var(--hda-bg-canvas);
+    --bs-body-color: var(--hda-text-primary);
+    --bs-secondary-color: var(--hda-text-secondary);
+    --bs-tertiary-bg: var(--hda-bg-subtle);
+    --bs-secondary-bg: var(--hda-bg-subtle);
+    --bs-border-color: var(--hda-border);
+    --bs-link-color: var(--hda-accent);
+    --bs-link-hover-color: var(--hda-accent-hover);
+    --bs-card-bg: var(--hda-bg-surface);
+    --bs-card-border-color: var(--hda-border);
+    --bs-dropdown-bg: var(--hda-bg-elevated);
+    --bs-dropdown-color: var(--hda-text-primary);
+    --bs-dropdown-link-color: var(--hda-text-primary);
+    --bs-dropdown-link-hover-bg: var(--hda-bg-subtle);
+    --bs-modal-bg: var(--hda-bg-elevated);
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--hda-text-primary);
+    --bs-table-border-color: var(--hda-border);
+    --bs-table-hover-bg: var(--hda-bg-subtle);
+    --bs-font-sans-serif: var(--hda-font-sans);
+    --bs-font-monospace: var(--hda-font-mono);
+}
+
+/* Dark Theme (Native macOS Dark) */
+html[data-hda-clean="true"][data-hda-theme="dark"] {
+    --hda-bg-canvas: #121316;
+    --hda-bg-surface: #1a1c21;
+    --hda-bg-elevated: #22252c;
+    --hda-bg-subtle: #20232a;
+    --hda-bg-hover: #2a2e37;
+    --hda-bg-active: rgba(10, 132, 255, 0.18);
+    --hda-bg-nav: rgba(22, 24, 29, 0.88);
+    --hda-bg-drawer: #16181d;
+    --hda-bg-input: #14161b;
+
+    --hda-text-primary: #f1f3f7;
+    --hda-text-secondary: #a2aab8;
+    --hda-text-muted: #767f90;
+    --hda-text-on-accent: #ffffff;
+
+    --hda-border: rgba(255, 255, 255, 0.09);
+    --hda-border-strong: rgba(255, 255, 255, 0.17);
+
+    --hda-accent: #0a84ff;
+    --hda-accent-hover: #409cff;
+    --hda-accent-link: #58a6ff;
+    --hda-accent-subtle: rgba(10, 132, 255, 0.16);
+    --hda-focus-ring: rgba(10, 132, 255, 0.36);
+
+    --hda-success: #4ade80;
+    --hda-success-bg: rgba(74, 222, 128, 0.14);
+    --hda-warning: #fbbf24;
+    --hda-warning-bg: rgba(251, 191, 36, 0.14);
+    --hda-danger: #f87171;
+    --hda-danger-bg: rgba(248, 113, 113, 0.15);
+
+    --hda-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.30);
+    --hda-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.34);
+    --hda-shadow-md: 0 8px 28px rgba(0, 0, 0, 0.48);
+    --hda-shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.60);
+
+    /* Bootstrap 5 variables */
+    --bs-primary: #0a84ff;
+    --bs-primary-rgb: 10, 132, 255;
+    --bs-secondary: #8b94a5;
+    --bs-secondary-rgb: 139, 148, 165;
+    --bs-info: #0a84ff;
+    --bs-info-rgb: 10, 132, 255;
+    --bs-warning: #fbbf24;
+    --bs-warning-rgb: 251, 191, 36;
+    --bs-danger: #f87171;
+    --bs-danger-rgb: 248, 113, 113;
+    --bs-success: #4ade80;
+    --bs-success-rgb: 74, 222, 128;
+
+    --bs-body-bg: var(--hda-bg-canvas);
+    --bs-body-color: var(--hda-text-primary);
+    --bs-secondary-color: var(--hda-text-secondary);
+    --bs-tertiary-bg: var(--hda-bg-subtle);
+    --bs-secondary-bg: var(--hda-bg-subtle);
+    --bs-border-color: var(--hda-border);
+    --bs-link-color: var(--hda-accent-link);
+    --bs-link-hover-color: var(--hda-accent-hover);
+    --bs-card-bg: var(--hda-bg-surface);
+    --bs-card-border-color: var(--hda-border);
+    --bs-dropdown-bg: var(--hda-bg-elevated);
+    --bs-dropdown-color: var(--hda-text-primary);
+    --bs-dropdown-link-color: var(--hda-text-primary);
+    --bs-dropdown-link-hover-bg: var(--hda-bg-hover);
+    --bs-modal-bg: var(--hda-bg-elevated);
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--hda-text-primary);
+    --bs-table-border-color: var(--hda-border);
+    --bs-table-hover-bg: var(--hda-bg-hover);
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.025);
+    --bs-font-sans-serif: var(--hda-font-sans);
+    --bs-font-monospace: var(--hda-font-mono);
+}
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL RESET, TYPOGRAPHY & CLEANUP
+   -------------------------------------------------------------------------- */
+html[data-hda-clean="true"],
+html[data-hda-clean="true"] body {
+    font-family: var(--hda-font-sans) !important;
+    background-color: var(--hda-bg-canvas) !important;
+    background-image: none !important;
+    color: var(--hda-text-primary) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    line-height: 1.55;
+}
+
+html[data-hda-clean="true"] h1,
+html[data-hda-clean="true"] .h1,
+html[data-hda-clean="true"] h2,
+html[data-hda-clean="true"] .h2,
+html[data-hda-clean="true"] h3,
+html[data-hda-clean="true"] .h3,
+html[data-hda-clean="true"] h4,
+html[data-hda-clean="true"] .h4,
+html[data-hda-clean="true"] h5,
+html[data-hda-clean="true"] .h5 {
+    font-family: var(--hda-font-sans) !important;
+    color: var(--hda-text-primary);
+    letter-spacing: -0.018em;
+    font-weight: 650;
+}
+
+/* Tame h-da's oversized FontAwesome heading icons */
+html[data-hda-clean="true"] #page-my-index .page-context-header h1::before,
+html[data-hda-clean="true"] #page-my-index .page-context-header .h1::before,
+html[data-hda-clean="true"] #page-site-index.course-1 .page-header-headings h1::before,
+html[data-hda-clean="true"] #page-site-index.course-1 .page-header-headings .h1::before,
+html[data-hda-clean="true"] #page-course-index-category h1::before,
+html[data-hda-clean="true"] #page-course-index-category .h1::before {
+    font-size: 1em !important;
+    opacity: 0.7;
+    bottom: 0 !important;
+    padding-right: 0.45em !important;
+}
+
+html[data-hda-clean="true"] a {
+    color: var(--bs-link-color);
+    text-decoration: none;
+    transition: color var(--hda-transition);
+}
+
+html[data-hda-clean="true"] a:hover {
+    color: var(--bs-link-hover-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Remove h-da's cluttered appended external-link & mailto pseudo-icons */
+html[data-hda-clean="true"] body.dir-ltr a:not([href^="https://lernen.h-da.de"])[href^="http://"]::after,
+html[data-hda-clean="true"] body.dir-ltr a:not([href^="https://lernen.h-da.de"])[href^="https://"]::after,
+html[data-hda-clean="true"] body.dir-rtl a:not([href^="https://lernen.h-da.de"])[href^="http://"]::before,
+html[data-hda-clean="true"] body.dir-rtl a:not([href^="https://lernen.h-da.de"])[href^="https://"]::before,
+html[data-hda-clean="true"] body.dir-ltr a[href^="mailto"]::before,
+html[data-hda-clean="true"] body.dir-rtl a[href^="mailto"]::after {
+    content: none !important;
+    display: none !important;
+    padding: 0 !important;
+}
+
+/* Clean focus rings */
+html[data-hda-clean="true"] :focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 3px var(--hda-focus-ring) !important;
+}
+
+/* Subtle macOS-style scrollbars */
+html[data-hda-clean="true"] ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+html[data-hda-clean="true"] ::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+html[data-hda-clean="true"] ::-webkit-scrollbar-thumb {
+    background-color: var(--hda-border-strong) !important;
+    border-radius: 999px !important;
+    border: 2.5px solid transparent !important;
+    background-clip: content-box !important;
+}
+
+html[data-hda-clean="true"] ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--hda-text-muted) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. TOP NAVBAR (CRISP EDGE-TO-EDGE FROSTED MACOS BAR)
+   -------------------------------------------------------------------------- */
+/* Kill h-da's bizarre 30px border-radius, top: 1px gap, orange gradient & ::before bar */
+html[data-hda-clean="true"] .navbar.fixed-top {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: var(--hda-nav-height) !important;
+    min-height: var(--hda-nav-height) !important;
+    border-radius: 0 !important;
+    background: var(--hda-bg-nav) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+    backdrop-filter: saturate(180%) blur(20px) !important;
+    border: none !important;
+    border-bottom: 1px solid var(--hda-border) !important;
+    box-shadow: none !important;
+    padding: 0 16px !important;
+    align-items: center !important;
+}
+
+html[data-hda-clean="true"] .navbar.fixed-top::before {
+    display: none !important;
+    content: none !important;
+}
+
+html[data-hda-clean="true"] .navbar .container-fluid {
+    height: 100%;
+    align-items: center;
+}
+
+html[data-hda-clean="true"] .navbar .navbar-brand {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin-right: 16px !important;
+}
+
+html[data-hda-clean="true"] .navbar .navbar-brand img.logo {
+    max-height: 28px !important;
+    height: auto !important;
+    width: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    /* h_da logo asset is white-on-transparent -> force crisp pure black in Light Mode */
+    filter: brightness(0) !important;
+}
+
+/* In Dark Mode, force crisp pure white h_da/euT+ logo */
+html[data-hda-clean="true"][data-hda-theme="dark"] .navbar .navbar-brand img.logo {
+    filter: brightness(0) invert(1) !important;
+    background: transparent !important;
+}
+
+/* Vertically center primary nav & moremenu items — NEVER wrap onto 2 rows! */
+html[data-hda-clean="true"] .navbar .container-fluid {
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+}
+
+html[data-hda-clean="true"] .navbar .primary-navigation {
+    height: 100% !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin-right: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: visible !important;
+}
+
+html[data-hda-clean="true"] .navbar .primary-navigation .navigation {
+    height: 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+html[data-hda-clean="true"] .navbar .primary-navigation .more-nav {
+    height: 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    overflow: visible !important;
+}
+
+html[data-hda-clean="true"] .navbar .primary-navigation .more-nav > .nav-item {
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+}
+
+html[data-hda-clean="true"] .navbar .primary-navigation .nav-link,
+html[data-hda-clean="true"] .navbar .navbar-nav .nav-link {
+    color: var(--hda-text-secondary) !important;
+    font-weight: 500 !important;
+    font-size: 0.84rem !important;
+    padding: 5px 8px !important;
+    margin: 0 1px !important;
+    border-radius: var(--hda-radius-sm) !important;
+    border: none !important;
+    height: auto !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    animation: none !important;
+    transition: background-color var(--hda-transition), color var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] .navbar .primary-navigation .nav-link:hover,
+html[data-hda-clean="true"] .navbar .navbar-nav .nav-link:hover,
+html[data-hda-clean="true"] .navbar #usernavigation .nav-link:hover,
+html[data-hda-clean="true"] .navbar.fixed-top .usermenu .dropdown .dropdown-toggle:hover {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+    text-decoration: none !important;
+    animation: none !important;
+}
+
+html[data-hda-clean="true"] .navbar .primary-navigation .nav-link.active,
+html[data-hda-clean="true"] .navbar .navbar-nav .nav-link.active {
+    background-color: var(--hda-bg-active) !important;
+    color: var(--bs-link-color) !important;
+    font-weight: 600 !important;
+    border-bottom: none !important;
+}
+
+html[data-hda-clean="true"] .navbar .primary-navigation .nav-link.active::after,
+html[data-hda-clean="true"] .navbar .primary-navigation .nav-link.active::before {
+    display: none !important;
+}
+
+/* Hide h-da's built-in darkmode toggle button (our macOS app manages Light/Dark natively) */
+html[data-hda-clean="true"] .navbar .darkmodeA,
+html[data-hda-clean="true"] .navbar .darkmodeB,
+html[data-hda-clean="true"] a.darkmodeA,
+html[data-hda-clean="true"] a.darkmodeB {
+    display: none !important;
+}
+
+html[data-hda-clean="true"] .navbar #usernavigation {
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+}
+
+html[data-hda-clean="true"] .navbar .usermenu .dropdown-toggle,
+html[data-hda-clean="true"] .navbar .langmenu .dropdown-toggle,
+html[data-hda-clean="true"] .navbar .popover-region-toggle,
+html[data-hda-clean="true"] .navbar .login a {
+    color: var(--hda-text-secondary) !important;
+    border-radius: var(--hda-radius-sm) !important;
+    padding: 5px 10px !important;
+    height: auto !important;
+    font-size: 0.89rem !important;
+    font-weight: 500 !important;
+}
+
+html[data-hda-clean="true"] .navbar .usermenu .dropdown-toggle:hover,
+html[data-hda-clean="true"] .navbar .langmenu .dropdown-toggle:hover,
+html[data-hda-clean="true"] .navbar .login a:hover {
+    color: var(--hda-text-primary) !important;
+    background-color: var(--hda-bg-subtle) !important;
+    text-decoration: none !important;
+}
+
+html[data-hda-clean="true"] .navbar .usermenu .userinitials {
+    background-color: var(--hda-accent-subtle) !important;
+    color: var(--bs-link-color) !important;
+    font-weight: 600 !important;
+}
+
+html[data-hda-clean="true"] .navbar .count-container {
+    background-color: #e11d48 !important;
+    color: #ffffff !important;
+    font-size: 0.68rem !important;
+    font-weight: 650 !important;
+    padding: 1px 5px !important;
+    min-width: 16px !important;
+    height: auto !important;
+    line-height: 1.25 !important;
+    border-radius: 999px !important;
+    top: 4px !important;
+    right: 2px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+html[data-hda-clean="true"] .navbar .editmode-switch-form label {
+    color: var(--hda-text-secondary) !important;
+    font-size: 0.84rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. PAGE SHELL, DRAWERS & SIDEBAR LAYOUT (NO OVERLAPS!)
+   -------------------------------------------------------------------------- */
+html[data-hda-clean="true"] #page-wrapper {
+    background-color: var(--hda-bg-canvas) !important;
+}
+
+html[data-hda-clean="true"] #page.drawers {
+    background-color: var(--hda-bg-canvas) !important;
+    margin-top: var(--hda-nav-height) !important;
+    padding-top: 16px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    height: calc(100vh - var(--hda-nav-height)) !important;
+}
+
+/* Ensure main content NEVER collides under open left/right drawers on desktop */
+@media (min-width: 992px) {
+    html[data-hda-clean="true"] #page.drawers.show-drawer-left,
+    html[data-hda-clean="true"] body:has(#theme_boost-drawers-courseindex.show) #page.drawers {
+        margin-left: 285px !important;
+        padding-left: 20px !important;
+    }
+
+    html[data-hda-clean="true"] #page.drawers.show-drawer-right,
+    html[data-hda-clean="true"] body:has(#theme_boost-drawers-blocks.show) #page.drawers,
+    html[data-hda-clean="true"] body.notloggedin:has(#theme_boost-drawers-blocks) #page.drawers {
+        margin-right: 315px !important;
+        padding-right: 20px !important;
+    }
+
+    html[data-hda-clean="true"] #page.drawers.show-drawer-left.show-drawer-right {
+        margin-left: 285px !important;
+        margin-right: 315px !important;
+    }
+}
+
+html[data-hda-clean="true"] #page.drawers .main-inner,
+html[data-hda-clean="true"] #page.drawers #topofscroll.main-inner {
+    background-color: var(--hda-bg-surface) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-lg) !important;
+    box-shadow: var(--hda-shadow-sm) !important;
+    padding: 22px 26px !important;
+    margin: 0 auto 28px auto !important;
+    width: 100% !important;
+    max-width: 1060px !important;
+    box-sizing: border-box !important;
+}
+
+html[data-hda-clean="true"] body.limitedwidth #page.drawers .main-inner {
+    max-width: 960px !important;
+}
+
+html[data-hda-clean="true"] #page-header {
+    padding: 0 0 8px 0 !important;
+    margin-bottom: 10px !important;
+}
+
+html[data-hda-clean="true"] .breadcrumb {
+    background: transparent !important;
+    padding: 0 !important;
+    margin-bottom: 10px !important;
+    font-size: 0.83rem !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+html[data-hda-clean="true"] #page-navbar .breadcrumb .breadcrumb-item,
+html[data-hda-clean="true"] #page-navbar .breadcrumb .breadcrumb-item a,
+html[data-hda-clean="true"] .breadcrumb-item,
+html[data-hda-clean="true"] .breadcrumb-item a {
+    color: var(--hda-text-muted) !important;
+}
+
+html[data-hda-clean="true"] #page-navbar .breadcrumb .breadcrumb-item a:hover,
+html[data-hda-clean="true"] .breadcrumb-item a:hover {
+    color: var(--bs-link-color) !important;
+}
+
+html[data-hda-clean="true"] #page-navbar .breadcrumb .breadcrumb-item:first-of-type::before,
+html[data-hda-clean="true"] .breadcrumb-item + .breadcrumb-item::before {
+    color: var(--hda-text-muted) !important;
+    opacity: 0.7;
+}
+
+/* Course Header Banner (#bucourseheader / #courseheaderimage) */
+html[data-hda-clean="true"] #courseheaderimage {
+    border-radius: var(--hda-radius-md) !important;
+    border: 1px solid var(--hda-border) !important;
+    overflow: hidden !important;
+}
+
+html[data-hda-clean="true"] #bucourseheader.stacked #courseheaderimage.withimage .bucoursetitle .page-header-headings h1,
+html[data-hda-clean="true"] #bucourseheader #courseheaderimage .page-header-headings h1 {
+    background-color: rgba(15, 18, 24, 0.74) !important;
+    -webkit-backdrop-filter: saturate(160%) blur(12px) !important;
+    backdrop-filter: saturate(160%) blur(12px) !important;
+    color: #ffffff !important;
+    padding: 7px 14px !important;
+    border-radius: var(--hda-radius-sm) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    font-size: 1.35rem !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.015em !important;
+    margin-left: 0 !important;
+}
+
+html[data-hda-clean="true"] #bucourseheader .categoryname {
+    background-color: rgba(15, 18, 24, 0.74) !important;
+    -webkit-backdrop-filter: saturate(160%) blur(12px) !important;
+    backdrop-filter: saturate(160%) blur(12px) !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    padding: 4px 11px !important;
+    border-radius: var(--hda-radius-xs) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    font-size: 0.8rem !important;
+    font-weight: 550 !important;
+    display: inline-block !important;
+    margin-top: 6px !important;
+}
+
+html[data-hda-clean="true"] body #bucourseheader .popupbutton,
+html[data-hda-clean="true"] #bucourseheader .courseheaderediticon a {
+    background-color: rgba(18, 20, 26, 0.78) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(10px) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: var(--hda-shadow-sm) !important;
+    width: 32px !important;
+    height: 32px !important;
+}
+
+/* Secondary navigation tabs inside courses / dashboard (crushes h-da's .nav-tabs .nav-item rules) */
+html[data-hda-clean="true"] #page .secondary-navigation,
+html[data-hda-clean="true"] #page .secondary-navigation .navigation,
+html[data-hda-clean="true"] #page .secondary-navigation .moremenu,
+html[data-hda-clean="true"] #page .secondary-navigation .nav-tabs,
+html[data-hda-clean="true"] #page .secondary-navigation .more-nav {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-hda-clean="true"] #page .secondary-navigation {
+    border-bottom: 1px solid var(--hda-border) !important;
+    margin: 4px 0 18px 0 !important;
+    padding: 0 0 6px 0 !important;
+}
+
+html[data-hda-clean="true"] #page .secondary-navigation .navigation {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html[data-hda-clean="true"] #page .secondary-navigation .nav-tabs,
+html[data-hda-clean="true"] #page .secondary-navigation .more-nav,
+html[data-hda-clean="true"] #page .nav-tabs {
+    border-bottom: none !important;
+    gap: 4px;
+    flex-wrap: nowrap !important;
+}
+
+html[data-hda-clean="true"] #page .nav-tabs .nav-item {
+    border: none !important;
+    border-radius: var(--hda-radius-sm) !important;
+    background: transparent !important;
+}
+
+html[data-hda-clean="true"] #page .secondary-navigation .nav-tabs .nav-link,
+html[data-hda-clean="true"] #page .secondary-navigation .moremenu .nav-link,
+html[data-hda-clean="true"] #page .secondary-navigation .dropdown-toggle,
+html[data-hda-clean="true"] #page .nav-tabs .nav-item a,
+html[data-hda-clean="true"] #page .nav-tabs .nav-link {
+    color: var(--hda-text-secondary) !important;
+    border: none !important;
+    border-radius: var(--hda-radius-sm) !important;
+    padding: 6px 12px !important;
+    height: auto !important;
+    font-weight: 500 !important;
+    font-size: 0.88rem !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    margin-bottom: 0 !important;
+    transition: background-color var(--hda-transition), color var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] #page .secondary-navigation .nav-tabs .nav-link:hover,
+html[data-hda-clean="true"] #page .secondary-navigation .moremenu .nav-link:hover,
+html[data-hda-clean="true"] #page .nav-tabs .nav-item a:hover,
+html[data-hda-clean="true"] #page .nav-tabs .nav-link:hover {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+    text-decoration: none !important;
+}
+
+html[data-hda-clean="true"] #page .secondary-navigation .nav-tabs .nav-link.active,
+html[data-hda-clean="true"] #page .secondary-navigation .moremenu .nav-link.active,
+html[data-hda-clean="true"] #page .nav-tabs .nav-item .nav-link.active,
+html[data-hda-clean="true"] #page .nav-tabs .nav-link.active {
+    background-color: var(--hda-bg-active) !important;
+    color: var(--bs-link-color) !important;
+    font-weight: 600 !important;
+    border: none !important;
+}
+
+/* Side Drawers (Course Index Left & Blocks Right — lock consistent widths so h-da's 500px media query never triggers) */
+html[data-hda-clean="true"] .drawer-primary::before {
+    display: none !important;
+    content: none !important;
+}
+
+html[data-hda-clean="true"] .navbar.fixed-top ~ .drawer,
+html[data-hda-clean="true"] .navbar.fixed-top ~ #theme_boost-drawers-primary,
+html[data-hda-clean="true"] .navbar.fixed-top ~ #theme_boost-drawers-courseindex,
+html[data-hda-clean="true"] .navbar.fixed-top ~ #theme_boost-drawers-blocks,
+html[data-hda-clean="true"] .drawer.drawer-left,
+html[data-hda-clean="true"] .drawer.drawer-right {
+    top: var(--hda-nav-height) !important;
+    height: calc(100vh - var(--hda-nav-height)) !important;
+    background-color: var(--hda-bg-drawer) !important;
+    color: var(--hda-text-primary) !important;
+    box-shadow: none !important;
+}
+
+html[data-hda-clean="true"] .drawer.drawer-left,
+html[data-hda-clean="true"] #theme_boost-drawers-courseindex,
+html[data-hda-clean="true"] #theme_boost-drawers-primary {
+    width: 285px !important;
+    max-width: 285px !important;
+    border-right: 1px solid var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"] .drawer.drawer-left:not(.show) {
+    left: -295px !important;
+}
+
+html[data-hda-clean="true"] .drawer.drawer-left.show {
+    left: 0 !important;
+}
+
+html[data-hda-clean="true"] .drawer.drawer-right,
+html[data-hda-clean="true"] #theme_boost-drawers-blocks {
+    width: 315px !important;
+    max-width: 315px !important;
+    border-left: 1px solid var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"] .drawer.drawer-right:not(.show) {
+    right: -325px !important;
+}
+
+html[data-hda-clean="true"] .drawer.drawer-right.show,
+html[data-hda-clean="true"] .notloggedin .drawer.drawer-right {
+    right: 0 !important;
+}
+
+html[data-hda-clean="true"] .drawer .drawerheader {
+    height: auto !important;
+    min-height: 48px !important;
+    padding: 6px 12px !important;
+    overflow: visible !important;
+    border-bottom: 1px solid var(--hda-border) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+html[data-hda-clean="true"] .drawer .drawerheader a,
+html[data-hda-clean="true"] .drawer .drawerheader .btn {
+    color: var(--hda-text-secondary) !important;
+    border-radius: var(--hda-radius-sm) !important;
+}
+
+html[data-hda-clean="true"] .drawer .drawerheader a:hover,
+html[data-hda-clean="true"] .drawer .drawerheader .btn:hover {
+    color: var(--hda-text-primary) !important;
+    background-color: var(--hda-bg-hover) !important;
+}
+
+html[data-hda-clean="true"] .drawer .drawercontent {
+    padding: 12px !important;
+    overflow-x: hidden !important;
+}
+
+html[data-hda-clean="true"] .drawer .block-region,
+html[data-hda-clean="true"] #block-region-side-pre {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html[data-hda-clean="true"] .drawer .drawercontent .block {
+    width: 100% !important;
+    margin: 0 0 12px 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    background-color: var(--hda-bg-surface) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+    box-shadow: var(--hda-shadow-xs) !important;
+}
+
+/* Only the outer block's direct card-body gets 14px padding — NOT nested course items! */
+html[data-hda-clean="true"] .drawer .drawercontent .block > .card-body {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 14px !important;
+    margin: 0 !important;
+}
+
+/* Left/Right drawer course overview list ("KURSÜBERSICHT") — match BOTH .dashboard-card AND .course-card! */
+html[data-hda-clean="true"] .drawer .block_myoverview .card.dashboard-card,
+html[data-hda-clean="true"] .drawer .block_myoverview .dashboard-card,
+html[data-hda-clean="true"] .drawer .block_myoverview .card.course-card,
+html[data-hda-clean="true"] .drawer .block_myoverview .course-card,
+html[data-hda-clean="true"] .drawer .block-myoverview .card-grid .course-card {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 0 8px 0 !important;
+    padding: 0 !important;
+    background-color: var(--hda-bg-subtle) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-sm) !important;
+    box-shadow: none !important;
+    position: relative !important;
+    transform: none !important;
+}
+
+html[data-hda-clean="true"] .drawer .block_myoverview .card.dashboard-card:hover,
+html[data-hda-clean="true"] .drawer .block_myoverview .dashboard-card:hover,
+html[data-hda-clean="true"] .drawer .block_myoverview .card.course-card:hover,
+html[data-hda-clean="true"] .drawer .block_myoverview .course-card:hover {
+    background-color: var(--hda-bg-hover) !important;
+    border-color: var(--hda-border-strong) !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+html[data-hda-clean="true"] .drawer .block_myoverview .dashboard-card .card-body,
+html[data-hda-clean="true"] .drawer .block_myoverview .course-card .card-body,
+html[data-hda-clean="true"] .drawer .block_myoverview .card .card-body {
+    padding: 9px 30px 9px 12px !important;
+    margin: 0 !important;
+    flex: 1 1 auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+html[data-hda-clean="true"] .drawer .block_myoverview .dashboard-card .coursename,
+html[data-hda-clean="true"] .drawer .block_myoverview .course-card .coursename,
+html[data-hda-clean="true"] .drawer .block-myoverview .card-grid .card-body a.coursename,
+html[data-hda-clean="true"] .drawer .block_myoverview .card .card-body .aalink.coursename,
+html[data-hda-clean="true"] .drawer .block_myoverview .card .card-body a.coursename {
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    -webkit-line-clamp: unset !important;
+    line-height: 1.35 !important;
+    font-size: 0.86rem !important;
+    font-weight: 550 !important;
+    color: var(--hda-text-primary) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+}
+
+html[data-hda-clean="true"] .drawer .block_myoverview .dashboard-card .coursename:hover,
+html[data-hda-clean="true"] .drawer .block_myoverview .course-card .coursename:hover,
+html[data-hda-clean="true"] .drawer .block_myoverview .card .card-body a.coursename:hover {
+    color: var(--bs-link-color) !important;
+    text-decoration: none !important;
+}
+
+/* Filter/sort buttons next to KURSÜBERSICHT in drawer */
+html[data-hda-clean="true"] .drawer .block-myoverview #sortingdropdown,
+html[data-hda-clean="true"] .drawer .block-myoverview #groupingdropdown {
+    color: var(--hda-text-secondary) !important;
+    background-color: var(--hda-bg-subtle) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-xs) !important;
+    padding: 2px 6px !important;
+}
+
+html[data-hda-clean="true"] .drawer .block-myoverview #sortingdropdown:hover,
+html[data-hda-clean="true"] .drawer .block-myoverview #groupingdropdown:hover {
+    color: var(--hda-text-primary) !important;
+    background-color: var(--hda-bg-hover) !important;
+}
+
+/* Left drawer bottom menu list (.drawer-primary .list-group) */
+html[data-hda-clean="true"] .drawer-primary .drawercontent .list-group {
+    background-color: var(--hda-bg-surface) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+    overflow: hidden !important;
+    margin-top: 4px !important;
+}
+
+html[data-hda-clean="true"] .drawer-primary .drawercontent .list-group .list-group-item,
+html[data-hda-clean="true"] .drawer-primary a {
+    color: var(--hda-text-primary) !important;
+    border-color: var(--hda-border) !important;
+    background-color: transparent !important;
+}
+
+html[data-hda-clean="true"] .drawer-primary .drawercontent .list-group .list-group-item:hover {
+    background-color: var(--hda-bg-hover) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+/* Edge Drawer Toggle Tabs (left & right window edges) */
+html[data-hda-clean="true"] .navbar .navbar-toggler,
+html[data-hda-clean="true"] .drawer-toggles .drawer-toggler .btn,
+html[data-hda-clean="true"] .drawer-toggles .drawer-left-toggle .btn,
+html[data-hda-clean="true"] .drawer-toggles .drawer-right-toggle .btn {
+    background-color: var(--hda-bg-elevated) !important;
+    color: var(--hda-text-secondary) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    box-shadow: var(--hda-shadow-sm) !important;
+    height: 44px !important;
+    transition: all var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] .navbar .navbar-toggler,
+html[data-hda-clean="true"] .drawer-toggles .drawer-left-toggle .btn {
+    border-left: none !important;
+    border-radius: 0 10px 10px 0 !important;
+    padding: 0 11px 0 8px !important;
+}
+
+html[data-hda-clean="true"] .drawer-toggles .drawer-right-toggle .btn {
+    border-right: none !important;
+    border-radius: 10px 0 0 10px !important;
+    padding: 0 8px 0 11px !important;
+}
+
+html[data-hda-clean="true"] .navbar .navbar-toggler:hover,
+html[data-hda-clean="true"] .drawer-toggles .drawer-toggler .btn:hover {
+    background-color: var(--hda-bg-hover) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .drawer .block_myoverview .dashboard-card-footer.menu,
+html[data-hda-clean="true"] .drawer .block_myoverview .card .menu {
+    position: absolute !important;
+    right: 4px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+}
+
+html[data-hda-clean="true"] .drawer .block_myoverview .dashboard-card .d-flex,
+html[data-hda-clean="true"] .drawer .block_myoverview .course-info-container {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+}
+
+html[data-hda-clean="true"] .drawer .drawercontent .block::before,
+html[data-hda-clean="true"] .drawer .drawercontent .block::after {
+    display: none !important;
+    content: none !important;
+}
+
+html[data-hda-clean="true"] .drawer-toggles .drawer-toggler .btn {
+    background-color: var(--hda-bg-surface) !important;
+    color: var(--hda-text-secondary) !important;
+    border: 1px solid var(--hda-border) !important;
+    box-shadow: var(--hda-shadow-sm) !important;
+    border-radius: var(--hda-radius-md) !important;
+    transition: all var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] .drawer-toggles .drawer-toggler .btn:hover {
+    background-color: var(--hda-bg-hover) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+/* Course Index & h-da custom sidebar cleanup */
+html[data-hda-clean="true"] .courseindex .card-text.content.mt-3,
+html[data-hda-clean="true"] #hda_custom-menu-section .courseindex .card-text.content.mt-3 {
+    border: none !important;
+    margin-top: 4px !important;
+    padding: 4px 0 0 4px !important;
+}
+
+html[data-hda-clean="true"] .courseindex .courseindex-item,
+html[data-hda-clean="true"] #hda_custom-menu-section .courseindex-link {
+    border-radius: var(--hda-radius-sm) !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transition: background-color var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] .courseindex .courseindex-item:hover,
+html[data-hda-clean="true"] #hda_custom-menu-section .courseindex-link:hover {
+    background-color: var(--hda-bg-hover) !important;
+    color: var(--hda-text-primary) !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+html[data-hda-clean="true"] .courseindex .courseindex-item.pageitem {
+    background-color: var(--hda-accent) !important;
+    color: var(--hda-text-on-accent) !important;
+}
+
+html[data-hda-clean="true"] .courseindex .courseindex-item.pageitem a,
+html[data-hda-clean="true"] .courseindex .courseindex-item.pageitem .courseindex-link {
+    color: var(--hda-text-on-accent) !important;
+}
+
+html[data-hda-clean="true"] .courseindex .courseindex-link,
+html[data-hda-clean="true"] .courseindex .courseindex-chevron {
+    color: var(--hda-text-primary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. CARDS, DASHBOARD & COURSE OVERVIEW
+   -------------------------------------------------------------------------- */
+html[data-hda-clean="true"] .card {
+    background-color: var(--hda-bg-surface) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+/* Remove h-da's ugly alternating muddy blue-gray zebra tint & orange hover inset ring on course cards */
+html[data-hda-clean="true"] .block_myoverview .list-group-item:nth-of-type(odd),
+html[data-hda-clean="true"] .card-grid > div:nth-of-type(odd) .card {
+    background-color: var(--hda-bg-surface) !important;
+}
+
+html[data-hda-clean="true"] .list-group-item:nth-of-type(odd):not([role="menu"]):hover,
+html[data-hda-clean="true"] .list-group-item:nth-of-type(even):not([role="menu"]):hover,
+html[data-hda-clean="true"] .card-grid > div:nth-of-type(odd):hover,
+html[data-hda-clean="true"] .card-grid > div:nth-of-type(even):hover {
+    box-shadow: none !important;
+}
+
+/* Prevent double box framing on main dashboard blocks */
+html[data-hda-clean="true"] #region-main .block.card {
+    border: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+}
+
+html[data-hda-clean="true"] .card-header,
+html[data-hda-clean="true"] .card-footer {
+    background-color: transparent !important;
+    border-color: var(--hda-border) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+/* Style BOTH .dashboard-card ("Zuletzt besuchte Kurse") AND .course-card ("Kursübersicht") identically */
+html[data-hda-clean="true"] #region-main .dashboard-card,
+html[data-hda-clean="true"] #region-main .course-card {
+    border-radius: var(--hda-radius-md) !important;
+    overflow: hidden !important;
+    height: auto !important;
+    max-height: none !important;
+    box-shadow: var(--hda-shadow-xs) !important;
+    transition: transform var(--hda-transition), box-shadow var(--hda-transition), border-color var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] #region-main .dashboard-card:hover,
+html[data-hda-clean="true"] #region-main .course-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hda-shadow-md) !important;
+    border-color: var(--hda-border-strong) !important;
+}
+
+html[data-hda-clean="true"] .dashboard-card .dashboard-card-img,
+html[data-hda-clean="true"] .course-card .card-img-top {
+    border-radius: var(--hda-radius-md) var(--hda-radius-md) 0 0 !important;
+    border-bottom: 1px solid var(--hda-border);
+}
+
+html[data-hda-clean="true"] #region-main .dashboard-card .card-body,
+html[data-hda-clean="true"] #region-main .course-card .card-body {
+    padding: 13px 15px !important;
+}
+
+html[data-hda-clean="true"] #region-main .dashboard-card .card-footer,
+html[data-hda-clean="true"] #region-main .course-card .card-footer {
+    padding: 6px 15px 13px 15px !important;
+    border-top: none !important;
+}
+
+html[data-hda-clean="true"] #region-main .dashboard-card .coursename,
+html[data-hda-clean="true"] #region-main .course-card .coursename {
+    color: var(--hda-text-primary) !important;
+    font-weight: 600 !important;
+    font-size: 0.94rem !important;
+    line-height: 1.38 !important;
+}
+
+html[data-hda-clean="true"] #region-main .dashboard-card .categoryname,
+html[data-hda-clean="true"] #region-main .dashboard-card .text-muted,
+html[data-hda-clean="true"] #region-main .dashboard-card .text-truncate,
+html[data-hda-clean="true"] #region-main .course-card .categoryname,
+html[data-hda-clean="true"] #region-main .course-card .text-muted,
+html[data-hda-clean="true"] #region-main .course-card .text-truncate {
+    color: var(--hda-text-secondary) !important;
+    font-size: 0.81rem !important;
+}
+
+html[data-hda-clean="true"] #region-main .dashboard-card a.coursename,
+html[data-hda-clean="true"] #region-main .dashboard-card .coursename a,
+html[data-hda-clean="true"] #region-main .course-card a.coursename,
+html[data-hda-clean="true"] #region-main .course-card .coursename a {
+    color: var(--bs-link-color) !important;
+}
+
+html[data-hda-clean="true"] #region-main .block_recentlyaccessedcourses .dashboard-card-deck,
+html[data-hda-clean="true"] #region-main .block_myoverview .dashboard-card-deck {
+    gap: 12px;
+}
+
+html[data-hda-clean="true"] .text-muted {
+    color: var(--hda-text-muted) !important;
+}
+
+/* Progress Bars */
+html[data-hda-clean="true"] .progress {
+    height: 6px !important;
+    background-color: var(--hda-bg-subtle) !important;
+    border-radius: var(--hda-radius-pill) !important;
+    overflow: hidden;
+}
+
+html[data-hda-clean="true"] .progress-bar {
+    background-color: var(--hda-accent) !important;
+    border-radius: var(--hda-radius-pill) !important;
+}
+
+/* List groups */
+html[data-hda-clean="true"] .list-group-item {
+    background-color: var(--hda-bg-surface) !important;
+    border-color: var(--hda-border) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .list-group-item-action:hover {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+    box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. COURSE SECTIONS, ACTIVITIES & TILES FORMAT (NO EMPTY NESTED BOXES!)
+   -------------------------------------------------------------------------- */
+/* Frontpage empty topic wrapper should NEVER draw empty nested boxes */
+html[data-hda-clean="true"] #page-site-index .course-section,
+html[data-hda-clean="true"] #page-site-index .section.main,
+html[data-hda-clean="true"] #page-site-index .section-item,
+html[data-hda-clean="true"] #page-site-index #courseformat-frontpage-main-topic {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Actual course pages: clean single-layer section cards (neutralizing h-da's orange border-image!) */
+html[data-hda-clean="true"] .course-section,
+html[data-hda-clean="true"] .course-content .section-summary {
+    border-image: none !important;
+}
+
+html[data-hda-clean="true"] .path-course-view .section.main.moveablesection.state-visible,
+html[data-hda-clean="true"] .path-course-view .course-section {
+    border: 1px solid var(--hda-border) !important;
+    border-image: none !important;
+    box-shadow: none !important;
+    border-radius: var(--hda-radius-md) !important;
+    background-color: var(--hda-bg-surface) !important;
+    padding: 18px 20px !important;
+    margin-bottom: 14px !important;
+}
+
+/* Prevent double border when Moodle nests .section-item inside .course-section */
+html[data-hda-clean="true"] .path-course-view .course-section .section-item {
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+/* Soften section collapse chevron circle in both Light & Dark Mode */
+html[data-hda-clean="true"] #page .course-section .course-section-header .icons-collapse-expand,
+html[data-hda-clean="true"] #page .course-section-header .icons-collapse-expand,
+html[data-hda-clean="true"] #page .btn.btn-icon.icons-collapse-expand {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-secondary) !important;
+    border: 1px solid var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"] #page .course-section .course-section-header .icons-collapse-expand:hover,
+html[data-hda-clean="true"] #page .course-section-header .icons-collapse-expand:hover {
+    background-color: var(--hda-bg-hover) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] #page .course-section .course-section-header .icons-collapse-expand .icon,
+html[data-hda-clean="true"] #page .course-section-header .icons-collapse-expand .icon {
+    color: inherit !important;
+}
+
+html[data-hda-clean="true"] .course-section .sectionname,
+html[data-hda-clean="true"] .course-section .sectionname a {
+    color: var(--hda-text-primary) !important;
+    font-weight: 650 !important;
+    font-size: 1.1rem !important;
+}
+
+html[data-hda-clean="true"] #page .activity-item:not(.activityinline) {
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-sm) !important;
+    background-color: var(--hda-bg-surface) !important;
+    padding: 12px 14px !important;
+    margin-bottom: 8px !important;
+    transition: background-color var(--hda-transition), border-color var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] #page .activity-item:not(.activityinline):hover {
+    background-color: var(--hda-bg-subtle) !important;
+    border-color: var(--hda-border-strong) !important;
+}
+
+html[data-hda-clean="true"] #page .activityiconcontainer {
+    border-radius: var(--hda-radius-sm) !important;
+    background-color: var(--hda-bg-subtle) !important;
+    border: 1px solid var(--hda-border) !important;
+}
+
+/* High-specificity (#page #topofscroll) beats h-da's .path-course #topofscroll .activityiconcontainer .activityicon:not(.nofilter) { filter: brightness(0)!important } */
+html[data-hda-clean="true"][data-hda-theme="dark"] #page #topofscroll .activityiconcontainer .activityicon,
+html[data-hda-clean="true"][data-hda-theme="dark"] #page #topofscroll .activityiconcontainer .icon,
+html[data-hda-clean="true"][data-hda-theme="dark"] #page .activityiconcontainer img {
+    filter: brightness(0) invert(0.9) !important;
+    margin-left: 0 !important;
+}
+
+html[data-hda-clean="true"][data-hda-theme="light"] #page #topofscroll .activityiconcontainer .activityicon,
+html[data-hda-clean="true"][data-hda-theme="light"] #page #topofscroll .activityiconcontainer .icon,
+html[data-hda-clean="true"][data-hda-theme="light"] #page .activityiconcontainer img {
+    filter: brightness(0) opacity(0.8) !important;
+    margin-left: 0 !important;
+}
+
+/* Crush h-da's .activity-item .activitytitle:has(a) black border/shadow & .activitytitle a span { color: black !important } */
+html[data-hda-clean="true"] #page .activity-item .activity-name-area,
+html[data-hda-clean="true"] #page .activity-item .activitytitle,
+html[data-hda-clean="true"] #page .activity-item .activitytitle:has(a),
+html[data-hda-clean="true"] #page .activity-item .activitytitle:hover,
+html[data-hda-clean="true"] #page .activity-item .activitytitle:active,
+html[data-hda-clean="true"] #page .activity-item .activity-instance,
+html[data-hda-clean="true"] #page .activity-item .activityname,
+html[data-hda-clean="true"] #page .activity-item .activity-basis {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    transform: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+/* Crush h-da's .activity-name-area .activitytitle:before { color: black !important } ("Forum", "Text Page", "Assignment" label!) */
+html[data-hda-clean="true"] #page .activity-name-area .activitytitle::before {
+    color: var(--hda-text-muted) !important;
+    font-size: 0.65rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    top: 0 !important;
+    padding-left: 0 !important;
+}
+
+html[data-hda-clean="true"] #page .activity-item .activitytitle a,
+html[data-hda-clean="true"] #page .activity-item .activitytitle a span,
+html[data-hda-clean="true"] #page .activity-item .activity-instance a,
+html[data-hda-clean="true"] #page .activity-item .activity-instance .aalink,
+html[data-hda-clean="true"] #page .activity-item .activityname,
+html[data-hda-clean="true"] #page .activity-item .activityname a,
+html[data-hda-clean="true"] #page .activity-item .instancename,
+html[data-hda-clean="true"] #page .activity-item .aalink {
+    color: var(--hda-text-primary) !important;
+    font-weight: 550 !important;
+    border: none !important;
+    background: transparent !important;
+    top: 0 !important;
+}
+
+html[data-hda-clean="true"] #page .activity-item .activitytitle a span {
+    padding-top: 8px !important;
+}
+
+html[data-hda-clean="true"] #page .activity-item .activitytitle a:hover,
+html[data-hda-clean="true"] #page .activity-item .activitytitle a:hover span,
+html[data-hda-clean="true"] #page .activity-item .activity-instance a:hover,
+html[data-hda-clean="true"] #page .activity-item .activityname a:hover,
+html[data-hda-clean="true"] #page .activity-item .aalink:hover {
+    color: var(--bs-link-color) !important;
+    text-decoration: none !important;
+}
+
+html[data-hda-clean="true"] #page .activity-item .activitytitle .text-uppercase,
+html[data-hda-clean="true"] #page .activity-item .activity-name-area .text-uppercase,
+html[data-hda-clean="true"] #page .activity-item .activity-name-area .small {
+    color: var(--hda-text-muted) !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.03em;
+}
+
+/* Forums, Checklists & Floating Activity/Section Navigation Bars */
+html[data-hda-clean="true"] #page .forumpost,
+html[data-hda-clean="true"] #page .firstpost.starter,
+html[data-hda-clean="true"] #page .indent .forum-post-container .indent .forumpost {
+    background-color: var(--hda-bg-subtle) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+    color: var(--hda-text-primary) !important;
+    padding: 14px 16px !important;
+    box-shadow: none !important;
+}
+
+html[data-hda-clean="true"] #page .forumpost::before,
+html[data-hda-clean="true"] #page .forumpost::after,
+html[data-hda-clean="true"] #page .firstpost.starter::before,
+html[data-hda-clean="true"] #page .firstpost.starter::after {
+    display: none !important;
+    content: none !important;
+}
+
+html[data-hda-clean="true"] #page .forum-post-container .flex-column .mb-3 {
+    color: var(--hda-text-secondary) !important;
+}
+
+html[data-hda-clean="true"] #page .activity-navigation,
+html[data-hda-clean="true"] #page .section-navigation,
+html[data-hda-clean="true"] #page .stickyfooter {
+    background: var(--hda-bg-nav) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+    backdrop-filter: saturate(180%) blur(20px) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    box-shadow: var(--hda-shadow-md) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] #page .activity-navigation::after,
+html[data-hda-clean="true"] #page .section-navigation::after,
+html[data-hda-clean="true"] #page .stickyfooter::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Format Tiles cleanup (h-da uses format-tiles widely) */
+html[data-hda-clean="true"] .format-tiles .course-content ul.tiles .tile {
+    border-radius: var(--hda-radius-md) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-top: 3px solid var(--hda-accent) !important;
+    background-color: var(--hda-bg-surface) !important;
+    color: var(--hda-text-primary) !important;
+    box-shadow: var(--hda-shadow-xs) !important;
+    transition: transform var(--hda-transition), box-shadow var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] .format-tiles .course-content ul.tiles .tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hda-shadow-md) !important;
+}
+
+html[data-hda-clean="true"] .format-tiles .course-content ul.tiles .tile.selected {
+    border: 2px solid var(--hda-accent) !important;
+    box-shadow: var(--hda-shadow-md) !important;
+}
+
+/* Course category tree & Boost Union catlisting (high-specificity ID rules eliminate white stripes in Dark Mode) */
+html[data-hda-clean="true"] #region-main .course_category_tree,
+html[data-hda-clean="true"] #region-main .course_category_tree .subcategories,
+html[data-hda-clean="true"] #region-main .course_category_tree .category,
+html[data-hda-clean="true"] #region-main .course_category_tree .category.with_children,
+html[data-hda-clean="true"] #region-main .course_category_tree .collapsible-actions,
+html[data-hda-clean="true"] #region-main .theme_boost_union-catlisting,
+html[data-hda-clean="true"] #region-main .theme_boost_union-catlisting > .content,
+html[data-hda-clean="true"] #region-main .theme_boost_union-catlisting .subcategories,
+html[data-hda-clean="true"] #region-main .theme_boost_union-catlisting .category,
+html[data-hda-clean="true"] #region-main .subcategories,
+html[data-hda-clean="true"] #region-main .subcategories > .category {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html[data-hda-clean="true"] #region-main .theme_boost_union-catlisting > .collapsible-actions a.collapseexpand {
+    background-color: var(--hda-bg-subtle) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    color: var(--hda-text-primary) !important;
+    border-radius: var(--hda-radius-sm) !important;
+    padding: 5px 12px !important;
+    font-size: 0.85rem !important;
+    font-weight: 550 !important;
+    box-shadow: none !important;
+}
+
+html[data-hda-clean="true"] #region-main .theme_boost_union-catlisting > .collapsible-actions a.collapseexpand:hover {
+    background-color: var(--hda-bg-hover) !important;
+    text-decoration: none !important;
+}
+
+html[data-hda-clean="true"] #region-main .coursebox,
+html[data-hda-clean="true"] #region-main .category > .info {
+    background-color: var(--hda-bg-subtle) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-sm) !important;
+    padding: 12px 16px !important;
+    margin-bottom: 8px !important;
+    transition: background-color var(--hda-transition), border-color var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] #region-main .category > .info:hover {
+    background-color: var(--hda-bg-hover) !important;
+    border-color: var(--hda-border-strong) !important;
+}
+
+/* Crisp light chevrons in Dark Mode (replaces Moodle's black SVG background-image) */
+html[data-hda-clean="true"][data-hda-theme="dark"] #region-main .category.with_children.collapsed > .info > .categoryname {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M4.25 2.5L7.75 6L4.25 9.5' stroke='%23a2aab8' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-size: 13px 13px !important;
+}
+
+html[data-hda-clean="true"][data-hda-theme="dark"] #region-main .category.with_children:not(.collapsed) > .info > .categoryname {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%23a2aab8' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-size: 13px 13px !important;
+}
+
+html[data-hda-clean="true"] #region-main .category > .info > .categoryname a {
+    color: var(--hda-text-primary) !important;
+    font-weight: 550 !important;
+}
+
+html[data-hda-clean="true"] #region-main .category > .info > .categoryname a:hover {
+    color: var(--bs-link-color) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. BUTTONS, BADGES, FORMS & INPUTS (PRESERVING ICON BUTTONS!)
+   -------------------------------------------------------------------------- */
+/* Only restyle real text buttons — NEVER touch padding on .btn-icon / icon buttons! */
+html[data-hda-clean="true"] .btn-primary,
+html[data-hda-clean="true"] .btn-secondary,
+html[data-hda-clean="true"] .btn-outline-secondary,
+html[data-hda-clean="true"] .btn-outline-primary,
+html[data-hda-clean="true"] .btn-light,
+html[data-hda-clean="true"] .btn-danger,
+html[data-hda-clean="true"] .btn-success {
+    border-radius: var(--hda-radius-sm) !important;
+    font-weight: 550 !important;
+    box-shadow: none !important;
+    transition: background-color var(--hda-transition), border-color var(--hda-transition), color var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] .btn-primary {
+    background-color: var(--hda-accent) !important;
+    border-color: var(--hda-accent) !important;
+    color: var(--hda-text-on-accent) !important;
+}
+
+html[data-hda-clean="true"] .btn-primary:hover,
+html[data-hda-clean="true"] .btn-primary:focus {
+    background-color: var(--hda-accent-hover) !important;
+    border-color: var(--hda-accent-hover) !important;
+    color: var(--hda-text-on-accent) !important;
+}
+
+html[data-hda-clean="true"] .btn-secondary:not(.btn-icon),
+html[data-hda-clean="true"] .btn-outline-secondary:not(.btn-icon),
+html[data-hda-clean="true"] .btn-light:not(.btn-icon) {
+    background-color: var(--hda-bg-subtle) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .btn-secondary:not(.btn-icon):hover,
+html[data-hda-clean="true"] .btn-outline-secondary:not(.btn-icon):hover,
+html[data-hda-clean="true"] .btn-light:not(.btn-icon):hover {
+    background-color: var(--hda-bg-hover) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .btn-icon {
+    color: var(--hda-text-secondary) !important;
+}
+
+html[data-hda-clean="true"] .btn-icon:hover {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .btn-outline-success,
+html[data-hda-clean="true"] .badge.bg-success,
+html[data-hda-clean="true"] .badge.alert-success {
+    background-color: var(--hda-success-bg) !important;
+    color: var(--hda-success) !important;
+    border-color: transparent !important;
+}
+
+html[data-hda-clean="true"] .badge {
+    border-radius: var(--hda-radius-pill) !important;
+    font-weight: 550 !important;
+}
+
+/* Inputs & Selects */
+html[data-hda-clean="true"] .form-control,
+html[data-hda-clean="true"] .form-select,
+html[data-hda-clean="true"] .custom-select,
+html[data-hda-clean="true"] textarea {
+    background-color: var(--hda-bg-input) !important;
+    color: var(--hda-text-primary) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    border-radius: var(--hda-radius-sm);
+    transition: border-color var(--hda-transition), box-shadow var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] .form-control::placeholder,
+html[data-hda-clean="true"] textarea::placeholder {
+    color: var(--hda-text-muted) !important;
+}
+
+html[data-hda-clean="true"] .form-control:focus,
+html[data-hda-clean="true"] .form-select:focus,
+html[data-hda-clean="true"] textarea:focus {
+    border-color: var(--hda-accent) !important;
+    box-shadow: 0 0 0 3px var(--hda-focus-ring) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. DROPDOWNS, MODALS, POPOVERS, ALERTS, TABLES & DARK-MODE ICONS
+   -------------------------------------------------------------------------- */
+html[data-hda-clean="true"] .dropdown-menu,
+html[data-hda-clean="true"] .popover,
+html[data-hda-clean="true"] .popover-region-container {
+    background-color: var(--hda-bg-elevated) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    border-radius: var(--hda-radius-md) !important;
+    box-shadow: var(--hda-shadow-md) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .dropdown-item {
+    color: var(--hda-text-primary) !important;
+    border-radius: var(--hda-radius-xs) !important;
+}
+
+html[data-hda-clean="true"] .dropdown-item:hover,
+html[data-hda-clean="true"] .dropdown-item:focus,
+html[data-hda-clean="true"] .dropdown-item.active {
+    background-color: var(--hda-bg-hover) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .dropdown-divider {
+    border-top-color: var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"] .modal-content {
+    background-color: var(--hda-bg-elevated) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    border-radius: var(--hda-radius-lg) !important;
+    box-shadow: var(--hda-shadow-lg) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .modal-header,
+html[data-hda-clean="true"] .modal-footer {
+    border-color: var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"][data-hda-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(180%);
+}
+
+/* Make monochrome dark Moodle <img> icons legible in Dark Mode without hurting colored icons/avatars */
+html[data-hda-clean="true"][data-hda-theme="dark"] img.icon:not(.nofilter):not(.activityicon):not(.userpicture) {
+    filter: invert(0.86) hue-rotate(180deg);
+}
+
+/* Alerts */
+html[data-hda-clean="true"] .alert {
+    border-radius: var(--hda-radius-md) !important;
+    border: 1px solid var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"] .alert-info {
+    background-color: var(--hda-accent-subtle) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .alert-warning {
+    background-color: var(--hda-warning-bg) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .alert-danger {
+    background-color: var(--hda-danger-bg) !important;
+    color: var(--hda-danger) !important;
+}
+
+html[data-hda-clean="true"] .alert-success {
+    background-color: var(--hda-success-bg) !important;
+    color: var(--hda-success) !important;
+}
+
+/* Tables */
+html[data-hda-clean="true"] table,
+html[data-hda-clean="true"] .generaltable {
+    color: var(--hda-text-primary) !important;
+    border-color: var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"] .generaltable thead th,
+html[data-hda-clean="true"] table.table thead th {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-secondary) !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid var(--hda-border-strong) !important;
+}
+
+html[data-hda-clean="true"] .generaltable td,
+html[data-hda-clean="true"] .generaltable th,
+html[data-hda-clean="true"] table.table td,
+html[data-hda-clean="true"] table.table th {
+    border-color: var(--hda-border) !important;
+    background-color: transparent !important;
+    color: var(--hda-text-primary) !important;
+}
+
+/* Dark-mode Bootstrap utility & Moodle content-box overrides */
+html[data-hda-clean="true"][data-hda-theme="dark"] .bg-white,
+html[data-hda-clean="true"][data-hda-theme="dark"] .bg-body,
+html[data-hda-clean="true"][data-hda-theme="dark"] #region-main,
+html[data-hda-clean="true"][data-hda-theme="dark"] #region-main-box,
+html[data-hda-clean="true"][data-hda-theme="dark"] #region-main .sitetopic,
+html[data-hda-clean="true"][data-hda-theme="dark"] #region-main .generalbox,
+html[data-hda-clean="true"][data-hda-theme="dark"] #region-main .box,
+html[data-hda-clean="true"][data-hda-theme="dark"] #region-main .summary,
+html[data-hda-clean="true"][data-hda-theme="dark"] #region-main .no-overflow,
+html[data-hda-clean="true"][data-hda-theme="dark"] #page-site-index #region-main .activity-item,
+html[data-hda-clean="true"][data-hda-theme="dark"] #page-site-index #region-main .activity-basis,
+html[data-hda-clean="true"][data-hda-theme="dark"] #page-site-index #region-main .description,
+html[data-hda-clean="true"][data-hda-theme="dark"] #page-site-index #region-main .course-description-item {
+    background-color: transparent !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"][data-hda-theme="dark"] .bg-light,
+html[data-hda-clean="true"][data-hda-theme="dark"] .bg-body-secondary,
+html[data-hda-clean="true"][data-hda-theme="dark"] .bg-body-tertiary {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"][data-hda-theme="dark"] .text-dark,
+html[data-hda-clean="true"][data-hda-theme="dark"] .text-body {
+    color: var(--hda-text-primary) !important;
+}
+
+/* Messaging Drawer / App */
+html[data-hda-clean="true"] .message-app {
+    background-color: var(--hda-bg-surface) !important;
+    color: var(--hda-text-primary) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+}
+
+html[data-hda-clean="true"] .message-app .message.send {
+    background-color: var(--hda-accent) !important;
+    color: var(--hda-text-on-accent) !important;
+    border-radius: 14px 14px 4px 14px !important;
+}
+
+html[data-hda-clean="true"] .message-app .message.received {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+    border-radius: 14px 14px 14px 4px !important;
+}
+
+/* Calendar */
+html[data-hda-clean="true"] .maincalendar .calendarmonth td {
+    border-color: var(--hda-border) !important;
+    background-color: var(--hda-bg-surface) !important;
+}
+
+html[data-hda-clean="true"] .maincalendar .calendarmonth td.today {
+    background-color: var(--hda-accent-subtle) !important;
+}
+
+/* Quizzes */
+html[data-hda-clean="true"] .que .info {
+    background-color: var(--hda-bg-subtle) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-sm) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .que .formulation {
+    background-color: var(--hda-bg-surface) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+/* Code blocks */
+html[data-hda-clean="true"] pre,
+html[data-hda-clean="true"] code {
+    font-family: var(--hda-font-mono) !important;
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+    border-radius: var(--hda-radius-xs);
+}
+
+html[data-hda-clean="true"] pre {
+    padding: 12px 14px !important;
+    border: 1px solid var(--hda-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. CLEAN LOGIN PAGE
+   -------------------------------------------------------------------------- */
+html[data-hda-clean="true"] body.pagelayout-login {
+    background: var(--hda-bg-canvas) !important;
+}
+
+html[data-hda-clean="true"] body.pagelayout-login #page {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 90px !important;
+    background: transparent !important;
+}
+
+html[data-hda-clean="true"] body.pagelayout-login #page .login-layout-left {
+    background-image: none !important;
+    background: linear-gradient(145deg, var(--hda-bg-subtle), var(--hda-bg-canvas)) !important;
+}
+
+html[data-hda-clean="true"] body.pagelayout-login #page .login-layout-left::after {
+    display: none !important;
+    content: none !important;
+}
+
+html[data-hda-clean="true"] body.pagelayout-login .login-container {
+    background-color: var(--hda-bg-surface) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-lg) !important;
+    box-shadow: var(--hda-shadow-md) !important;
+    padding: 32px 32px !important;
+    max-width: 430px !important;
+    width: 100% !important;
+}
+
+html[data-hda-clean="true"] body.pagelayout-login .login-container .btn-primary,
+html[data-hda-clean="true"] body.pagelayout-login #loginbtn {
+    width: 100% !important;
+    padding: 10px 16px !important;
+    font-size: 0.95rem !important;
+}
+
+/* Native Apple Passwords Login Button (also styled cleanly if Clean CSS is toggled off) */
+.hda-native-login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 14px;
+    margin-bottom: 14px;
+    border-radius: 9px;
+    border: 1px solid rgba(0, 102, 204, 0.28);
+    background: rgba(0, 102, 204, 0.09);
+    color: #0066cc;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.hda-native-login-btn:hover {
+    background: rgba(0, 102, 204, 0.16);
+}
+
+.hda-native-login-btn:active {
+    transform: scale(0.99);
+}
+
+html[data-hda-clean="true"] .hda-native-login-btn {
+    border-color: var(--hda-border-strong);
+    background: var(--hda-accent-subtle);
+    color: var(--bs-link-color);
+}
+
+html[data-hda-clean="true"] .hda-native-login-btn:hover {
+    background: var(--hda-bg-active);
+}
+
+/* --------------------------------------------------------------------------
+   10. POLICY / COOKIE BANNER (.eupopup) & FOOTER CLEANUP
+   -------------------------------------------------------------------------- */
+/* Replace h-da's giant glowing neon-orange eupopup banner with a calm frosted bar */
+html[data-hda-clean="true"] .eupopup-container {
+    background-color: var(--hda-bg-nav) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+    backdrop-filter: saturate(180%) blur(20px) !important;
+    color: var(--hda-text-secondary) !important;
+    border-top: 1px solid var(--hda-border-strong) !important;
+    box-shadow: var(--hda-shadow-md) !important;
+    padding: 10px 20px !important;
+    font-size: 0.82rem !important;
+    height: auto !important;
+}
+
+html[data-hda-clean="true"] .eupopup-container .eupopup-head {
+    display: none !important;
+}
+
+html[data-hda-clean="true"] .eupopup-container .eupopup-body a {
+    color: var(--bs-link-color) !important;
+}
+
+html[data-hda-clean="true"] .eupopup-container .eupopup-button {
+    background-color: var(--hda-accent) !important;
+    border: none !important;
+    color: var(--hda-text-on-accent) !important;
+    box-shadow: none !important;
+    border-radius: var(--hda-radius-sm) !important;
+    padding: 6px 18px !important;
+    width: auto !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+html[data-hda-clean="true"] .eupopup-container .eupopup-button:hover {
+    background-color: var(--hda-accent-hover) !important;
+    color: var(--hda-text-on-accent) !important;
+}
+
+html[data-hda-clean="true"] #page-footer {
+    background-color: var(--hda-bg-elevated) !important;
+    color: var(--hda-text-muted) !important;
+    border-top: 1px solid var(--hda-border) !important;
+    font-size: 0.84rem !important;
+}
+
+html[data-hda-clean="true"] #page-footer a {
+    color: var(--hda-text-secondary) !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. H-DA SPECIFIC OVERRIDE NEUTRALIZATION & FOCUS MODE
+   -------------------------------------------------------------------------- */
+html[data-hda-clean="true"] #page-my-index #themeboostunioninfobanner3,
+html[data-hda-clean="true"] #themeboostunioninfobanner3 {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+    padding: 12px 16px !important;
+}
+
+/* Focus Mode: hide frontpage marketing carousel, promo banners, floating footer clutter */
+html[data-hda-clean="true"][data-hda-focus="true"] #themeboostunionslider-wrapper,
+html[data-hda-clean="true"][data-hda-focus="true"] #themeboostunionslider,
+html[data-hda-clean="true"][data-hda-focus="true"] #themeboostunioninfobanner3,
+html[data-hda-clean="true"][data-hda-focus="true"] #themeboostunioninfobanner4,
+html[data-hda-clean="true"][data-hda-focus="true"] #boost-union-footer-buttons,
+html[data-hda-clean="true"][data-hda-focus="true"] .btn-footer-popover,
+html[data-hda-clean="true"][data-hda-focus="true"] .login-cookiesnotice {
+    display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. V2 POLISH: WIDE LAYOUT, SUBPAGES (ASSIGN, QUIZ, GRADES, CALENDAR) & UX
+   -------------------------------------------------------------------------- */
+
+/* Optional Wide Layout on large monitors (toggleable in Settings ⌘,) */
+html[data-hda-clean="true"][data-hda-wide="true"] #page.drawers .main-inner,
+html[data-hda-clean="true"][data-hda-wide="true"] #page.drawers #topofscroll.main-inner,
+html[data-hda-clean="true"][data-hda-wide="true"] body.limitedwidth #page.drawers .main-inner {
+    max-width: 1440px !important;
+}
+
+/* Micro-interactions, tabular numbers & typographic polish */
+html[data-hda-clean="true"] .navbar .count-container,
+html[data-hda-clean="true"] #quiz-timer,
+html[data-hda-clean="true"] .calendartable,
+html[data-hda-clean="true"] .submissionsummarytable,
+html[data-hda-clean="true"] table.user-grade {
+    font-variant-numeric: tabular-nums;
+}
+
+html[data-hda-clean="true"] .btn-primary:active,
+html[data-hda-clean="true"] .btn-secondary:not(.btn-icon):active {
+    transform: scale(0.985);
+}
+
+html[data-hda-clean="true"] hr {
+    border-color: var(--hda-border) !important;
+    opacity: 1 !important;
+}
+
+html[data-hda-clean="true"] blockquote {
+    border-left: 3px solid var(--hda-accent) !important;
+    background-color: var(--hda-bg-subtle) !important;
+    padding: 10px 16px !important;
+    border-radius: 0 var(--hda-radius-sm) var(--hda-radius-sm) 0 !important;
+    color: var(--hda-text-secondary) !important;
+}
+
+html[data-hda-clean="true"] kbd {
+    font-family: var(--hda-font-mono) !important;
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    border-radius: 5px !important;
+    padding: 2px 6px !important;
+    font-size: 0.82em !important;
+    box-shadow: 0 1px 0 var(--hda-border-strong) !important;
+}
+
+/* Activity Header (Due dates & instructions box inside Assignments / Quizzes / Resources) */
+html[data-hda-clean="true"] #page .activity-header {
+    background-color: var(--hda-bg-subtle) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+    padding: 14px 18px !important;
+    margin: 0 0 18px 0 !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] #page .activity-item .activity-dates,
+html[data-hda-clean="true"] #page .activity-item .activity-afterlink {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-secondary) !important;
+    border-radius: var(--hda-radius-xs) !important;
+    padding: 4px 10px !important;
+    font-weight: 450 !important;
+    font-size: 0.82rem !important;
+}
+
+/* Assignments (Abgaben — .path-mod-assign) */
+html[data-hda-clean="true"] .path-mod-assign .submissionsummarytable,
+html[data-hda-clean="true"] .path-mod-assign .submissionstatustable {
+    border-radius: var(--hda-radius-md) !important;
+    overflow: hidden !important;
+}
+
+html[data-hda-clean="true"] .path-mod-assign .generaltable {
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+    overflow: hidden !important;
+}
+
+html[data-hda-clean="true"] .path-mod-assign td.submissionstatussubmitted,
+html[data-hda-clean="true"] .path-mod-assign div.submissionstatussubmitted,
+html[data-hda-clean="true"] .path-mod-assign td.earlysubmission {
+    background-color: var(--hda-success-bg) !important;
+    color: var(--hda-success) !important;
+    font-weight: 600 !important;
+}
+
+html[data-hda-clean="true"] .path-mod-assign td.latesubmission,
+html[data-hda-clean="true"] .path-mod-assign td.overduesubmission,
+html[data-hda-clean="true"] .path-mod-assign div.latesubmission {
+    background-color: var(--hda-danger-bg) !important;
+    color: var(--hda-danger) !important;
+    font-weight: 600 !important;
+}
+
+html[data-hda-clean="true"] .path-mod-assign td.submissionnotgraded,
+html[data-hda-clean="true"] .path-mod-assign td.submissionstatus {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-secondary) !important;
+}
+
+html[data-hda-clean="true"] .path-mod-assign td.submissiongraded {
+    background-color: var(--hda-accent-subtle) !important;
+    color: var(--bs-link-color) !important;
+    font-weight: 600 !important;
+}
+
+/* File Manager & Drag-and-Drop Upload Zone */
+html[data-hda-clean="true"] .filemanager .filemanager-container,
+html[data-hda-clean="true"] .filepicker-filelist {
+    background-color: var(--hda-bg-subtle) !important;
+    border: 1.5px dashed var(--hda-border-strong) !important;
+    border-radius: var(--hda-radius-md) !important;
+    color: var(--hda-text-primary) !important;
+    transition: border-color var(--hda-transition), background-color var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] .filemanager.fm-empty .fm-empty-container {
+    border: none !important;
+    color: var(--hda-text-secondary) !important;
+}
+
+html[data-hda-clean="true"] .filemanager .fp-navbar {
+    background-color: var(--hda-bg-surface) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-bottom: none !important;
+    border-radius: var(--hda-radius-md) var(--hda-radius-md) 0 0 !important;
+    padding: 6px 10px !important;
+}
+
+html[data-hda-clean="true"] .filemanager .fp-navbar + .filemanager-container {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+
+html[data-hda-clean="true"] .fp-repo-area,
+html[data-hda-clean="true"] .fp-repo-items {
+    background-color: var(--hda-bg-surface) !important;
+    border-color: var(--hda-border) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+/* Quizzes & Tests (.path-mod-quiz, .que, #mod_quiz_navblock) */
+html[data-hda-clean="true"] .que {
+    margin-bottom: 20px !important;
+}
+
+html[data-hda-clean="true"] .que .info {
+    padding: 12px 14px !important;
+}
+
+html[data-hda-clean="true"] .que .formulation {
+    padding: 18px 20px !important;
+    box-shadow: var(--hda-shadow-xs) !important;
+}
+
+html[data-hda-clean="true"] .que .answer div.r0,
+html[data-hda-clean="true"] .que .answer div.r1 {
+    padding: 8px 12px !important;
+    margin: 4px 0 !important;
+    border-radius: var(--hda-radius-sm) !important;
+    transition: background-color var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] .que .answer div.r0:hover,
+html[data-hda-clean="true"] .que .answer div.r1:hover {
+    background-color: var(--hda-bg-subtle) !important;
+}
+
+html[data-hda-clean="true"] .que .outcome,
+html[data-hda-clean="true"] .que .comment {
+    background-color: var(--hda-warning-bg) !important;
+    color: var(--hda-text-primary) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+    padding: 12px 16px !important;
+}
+
+/* Override h-da's harsh 3px black quiz navigation buttons ([732]-[737]) */
+html[data-hda-clean="true"] .courseindex .qn_buttons.clearfix.multipages .qnbutton,
+html[data-hda-clean="true"] #mod_quiz_navblock .qn_buttons.clearfix.multipages .qnbutton,
+html[data-hda-clean="true"] .qnbutton {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    border-radius: var(--hda-radius-sm) !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transition: all var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] .qnbutton:hover {
+    background-color: var(--hda-bg-hover) !important;
+    text-decoration: none !important;
+}
+
+html[data-hda-clean="true"] .courseindex .qn_buttons.clearfix.multipages .qnbutton .thispageholder,
+html[data-hda-clean="true"] #mod_quiz_navblock .qn_buttons.clearfix.multipages .qnbutton .thispageholder {
+    border: none !important;
+}
+
+html[data-hda-clean="true"] .courseindex .qn_buttons.clearfix.multipages .qnbutton.thispage,
+html[data-hda-clean="true"] #mod_quiz_navblock .qn_buttons.clearfix.multipages .qnbutton.thispage {
+    border: 2px solid var(--hda-accent) !important;
+    background-color: var(--hda-accent-subtle) !important;
+    color: var(--bs-link-color) !important;
+}
+
+html[data-hda-clean="true"] .courseindex .qn_buttons.clearfix.multipages .qnbutton.complete .trafficlight,
+html[data-hda-clean="true"] .courseindex .qn_buttons.clearfix.multipages .qnbutton.answersaved .trafficlight,
+html[data-hda-clean="true"] #mod_quiz_navblock .qnbutton.complete .trafficlight,
+html[data-hda-clean="true"] #mod_quiz_navblock .qnbutton.answersaved .trafficlight {
+    background-color: var(--hda-success) !important;
+    height: 6px !important;
+    margin-top: 32px !important;
+    border-radius: 0 0 6px 6px !important;
+}
+
+html[data-hda-clean="true"] #quiz-timer-wrapper #quiz-timer {
+    background-color: var(--hda-bg-nav) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(16px) !important;
+    backdrop-filter: saturate(180%) blur(16px) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    border-radius: var(--hda-radius-pill) !important;
+    padding: 6px 14px !important;
+    color: var(--hda-text-primary) !important;
+    box-shadow: var(--hda-shadow-sm) !important;
+}
+
+/* Grades / Notenübersicht (.path-grade, table.user-grade) */
+html[data-hda-clean="true"] .path-grade table.user-grade,
+html[data-hda-clean="true"] .gradeparent table {
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+    overflow: hidden !important;
+    background-color: var(--hda-bg-surface) !important;
+}
+
+html[data-hda-clean="true"] .path-grade table.user-grade tr.category th,
+html[data-hda-clean="true"] .path-grade table.user-grade td.baggt,
+html[data-hda-clean="true"] .path-grade table.user-grade td.bavg {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+    border-color: var(--hda-border) !important;
+    font-weight: 600 !important;
+}
+
+html[data-hda-clean="true"] .path-grade table.user-grade td,
+html[data-hda-clean="true"] .path-grade table.user-grade th {
+    border-color: var(--hda-border) !important;
+    color: var(--hda-text-primary) !important;
+    background-color: transparent !important;
+}
+
+/* Calendar & Event Pills (replaces h-da's harsh solid orange/lime/purple blocks [977]-[982]) */
+html[data-hda-clean="true"] .maincalendar .calendartable.calendarmonth th,
+html[data-hda-clean="true"] .maincalendar .calendartable.calendarmonth td {
+    border: 1px solid var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"] .maincalendar .calendarmonth td.today .day-number-circle {
+    background-color: var(--hda-accent) !important;
+    color: var(--hda-text-on-accent) !important;
+    border-radius: 999px !important;
+}
+
+html[data-hda-clean="true"] .calendar_event_course {
+    background-color: var(--hda-accent-subtle) !important;
+    color: var(--bs-link-color) !important;
+    border-left: 3px solid var(--hda-accent) !important;
+    border-radius: 5px !important;
+    padding: 2px 6px !important;
+}
+
+html[data-hda-clean="true"] .calendar_event_site,
+html[data-hda-clean="true"] .calendar_event_category {
+    background-color: var(--hda-success-bg) !important;
+    color: var(--hda-success) !important;
+    border-left: 3px solid var(--hda-success) !important;
+    border-radius: 5px !important;
+    padding: 2px 6px !important;
+}
+
+html[data-hda-clean="true"] .calendar_event_user,
+html[data-hda-clean="true"] .calendar_event_group,
+html[data-hda-clean="true"] .calendar_event_other {
+    background-color: var(--hda-warning-bg) !important;
+    color: var(--hda-warning) !important;
+    border-left: 3px solid var(--hda-warning) !important;
+    border-radius: 5px !important;
+    padding: 2px 6px !important;
+}
+
+/* Notification & Message Popover Polish */
+html[data-hda-clean="true"] .popover-region-container {
+    background-color: var(--hda-bg-nav) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
+    backdrop-filter: saturate(180%) blur(22px) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    border-radius: var(--hda-radius-md) !important;
+    box-shadow: var(--hda-shadow-lg) !important;
+    top: calc(var(--hda-nav-height) + 4px) !important;
+}
+
+html[data-hda-clean="true"] .popover-region-header-container,
+html[data-hda-clean="true"] .popover-region-footer-container {
+    border-color: var(--hda-border) !important;
+    background-color: transparent !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .content-item-container {
+    border-bottom: 1px solid var(--hda-border) !important;
+    color: var(--hda-text-primary) !important;
+    transition: background-color var(--hda-transition) !important;
+}
+
+html[data-hda-clean="true"] .content-item-container:hover {
+    background-color: var(--hda-bg-hover) !important;
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .content-item-container.unread {
+    background-color: var(--hda-accent-subtle) !important;
+}
+
