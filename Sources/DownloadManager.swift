@@ -25,7 +25,7 @@ final class DownloadManager: NSObject, WKDownloadDelegate {
         suggestedFilename: String,
         completionHandler: @escaping @MainActor @Sendable (URL?) -> Void
     ) {
-        Task { @MainActor in
+        MainActor.assumeIsolated {
             let downloadsDir = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
                 ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Downloads")
 

@@ -248,10 +248,25 @@ final class WebViewManager: NSObject, WKNavigationDelegate, WKUIDelegate {
         guard let url = webView.url else { return }
         let request = URLRequest(url: url)
         webView.startDownload(using: request) { [weak self] download in
-            Task { @MainActor in
+            MainActor.assumeIsolated {
                 self?.downloadManager.attach(to: download)
             }
         }
+    }
+
+    func startDownload(of url: URL) {
+        webView.startDownload(using: URLRequest(url: url)) { [weak self] download in
+            MainActor.assumeIsolated {
+                self?.downloadManager.attach(to: download)
+            }
+        }
+    }
+
+    private func looksLikeFileDownload(_ url: URL) -> Bool {
+        let query = url.query?.lowercased() ?? ""
+        if query.contains("forcedownload=1") { return true }
+        let path = url.path.lowercased()
+        return path.contains("/mod/folder/download_folder.php")
     }
 
     private func isInternalURL(_ url: URL) -> Bool {
@@ -357,14 +372,18 @@ final class WebViewManager: NSObject, WKNavigationDelegate, WKUIDelegate {
         }
     }
 
+    // WebKit fragt den Download-Delegate direkt nach diesem Callback nach dem Zielpfad.
+    // Wird der Delegate erst asynchron (Task) gesetzt, ist er in diesem Moment noch nil
+    // und WebKit bricht den Download stillschweigend ab. Deshalb synchron zuweisen –
+    // WebKit ruft diese Delegate-Methoden immer auf dem Main Thread auf.
     nonisolated func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
-        Task { @MainActor in
+        MainActor.assumeIsolated {
             downloadManager.attach(to: download)
         }
     }
 
     nonisolated func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
-        Task { @MainActor in
+        MainActor.assumeIsolated {
             downloadManager.attach(to: download)
         }
     }
@@ -412,6 +431,12 @@ final class WebViewManager: NSObject, WKNavigationDelegate, WKUIDelegate {
     ) -> WKWebView? {
         Task { @MainActor in
             guard let url = navigationAction.request.url else { return }
+            // Datei-Links mit target="_blank" (z. B. pluginfile.php?forcedownload=1)
+            // direkt herunterladen statt einen leeren Tab zu öffnen.
+            if isInternalURL(url) && looksLikeFileDownload(url) {
+                startDownload(of: url)
+                return
+            }
             if isInternalURL(url) {
                 delegate?.webViewManager(self, didRequestNewTabWith: url)
             } else {
