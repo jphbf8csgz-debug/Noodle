@@ -8,6 +8,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private var appearanceObservation: NSKeyValueObservation?
     private var prefsObservation: NSObjectProtocol?
     private var latestUnreadCount: Int = 0
+    private var retryObservation: NSObjectProtocol?
+    private var isTerminating = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSWindow.allowsAutomaticWindowTabbing = true
@@ -32,7 +34,46 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             }
         }
 
-        openWindow(url: Preferences.shared.startPage.url, isPrimary: true, attachAsTabTo: nil)
+        retryObservation = NotificationCenter.default.addObserver(
+            forName: VPNManager.retryNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                guard let self, let controller = self.activeController else { return }
+                self.connectThenLoad(controller, url: Preferences.shared.startPage.url)
+            }
+        }
+
+        let primary = openWindow(url: Preferences.shared.startPage.url, isPrimary: true, attachAsTabTo: nil, loadImmediately: false)
+        connectThenLoad(primary, url: Preferences.shared.startPage.url)
+    }
+
+    /// Prüft, ob Moodle erreichbar ist, verbindet bei Bedarf das h_da-VPN und lädt dann die Seite.
+    private func connectThenLoad(_ controller: MainWindowController, url: URL) {
+        controller.showConnectionStatus(
+            title: "Verbinde mit Moodle…",
+            message: "Falls nötig, wird das h_da-VPN automatisch verbunden.",
+            isWorking: true
+        )
+        Task { @MainActor in
+            switch await VPNManager.shared.ensureMoodleReachable() {
+            case .reachable:
+                controller.webManager.load(url: url)
+            case .failed(let message):
+                controller.showConnectionStatus(title: "Moodle nicht erreichbar", message: message, isWorking: false)
+            }
+        }
+    }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard VPNManager.shared.ownsConnection, !isTerminating else { return .terminateNow }
+        isTerminating = true
+        Task { @MainActor in
+            await VPNManager.shared.disconnectIfOwned(timeout: 10)
+            NSApp.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -59,10 +100,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     // MARK: - Window & Tab Management
 
     @discardableResult
-    private func openWindow(url: URL, isPrimary: Bool = false, attachAsTabTo hostWindow: NSWindow? = nil) -> MainWindowController {
+    private func openWindow(url: URL, isPrimary: Bool = false, attachAsTabTo hostWindow: NSWindow? = nil, loadImmediately: Bool = true) -> MainWindowController {
         let controller = MainWindowController(
             initialURL: url,
-            isPrimaryWindow: isPrimary && windowControllers.isEmpty && hostWindow == nil
+            isPrimaryWindow: isPrimary && windowControllers.isEmpty && hostWindow == nil,
+            loadImmediately: loadImmediately
         )
         controller.onRequestNewTab = { [weak self] targetURL, parentWin in
             self?.openWindow(url: targetURL, isPrimary: false, attachAsTabTo: parentWin ?? self?.activeController?.window)

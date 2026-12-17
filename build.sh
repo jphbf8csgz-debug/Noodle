@@ -41,6 +41,7 @@ swiftc \
     "${ROOT_DIR}/Sources/SettingsWindowController.swift" \
     "${ROOT_DIR}/Sources/QuickSwitcherController.swift" \
     "${ROOT_DIR}/Sources/DownloadManager.swift" \
+    "${ROOT_DIR}/Sources/VPNManager.swift" \
     "${ROOT_DIR}/Sources/WebViewManager.swift" \
     "${ROOT_DIR}/Sources/MainWindowController.swift" \
     "${ROOT_DIR}/Sources/main.swift" \

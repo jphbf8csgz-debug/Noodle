@@ -65,7 +65,7 @@ final class MainWindowController: NSWindowController, NSToolbarDelegate, NSWindo
     private var activeLoginSheet: LoginSheetController?
     private var dismissedAutoLoginForCurrentPage = false
 
-    init(initialURL: URL = Preferences.baseURL, isPrimaryWindow: Bool = true) {
+    init(initialURL: URL = Preferences.baseURL, isPrimaryWindow: Bool = true, loadImmediately: Bool = true) {
         let style: NSWindow.StyleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
         let window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 1280, height: 840),
@@ -111,7 +111,14 @@ final class MainWindowController: NSWindowController, NSToolbarDelegate, NSWindo
             }
         }
 
-        webManager.load(url: initialURL)
+        if loadImmediately {
+            webManager.load(url: initialURL)
+        }
+    }
+
+    /// Zeigt eine native Status-Seite (z. B. „Verbinde mit h_da-VPN…“) statt einer weißen Fläche.
+    func showConnectionStatus(title: String, message: String, isWorking: Bool) {
+        webManager.showStatusPage(title: title, message: message, isWorking: isWorking)
     }
 
     required init?(coder: NSCoder) {

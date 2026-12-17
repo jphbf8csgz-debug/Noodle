@@ -12,6 +12,7 @@ final class SettingsWindowController: NSWindowController {
     private let focusModeCheckbox = NSButton(checkboxWithTitle: "Fokus-Modus: Startseiten-Werbebanner & Footer-Ballast ausblenden (⌘⇧B)", target: nil, action: nil)
     private let wideLayoutCheckbox = NSButton(checkboxWithTitle: "Breites Seitenlayout auf großen Monitoren nutzen", target: nil, action: nil)
     private let dockBadgeCheckbox = NSButton(checkboxWithTitle: "Ungelesene Mitteilungen & Nachrichten am Dock-Icon anzeigen", target: nil, action: nil)
+    private let vpnCheckbox = NSButton(checkboxWithTitle: "h_da-VPN beim Start automatisch verbinden und beim Beenden trennen", target: nil, action: nil)
     private let startPagePopup = NSPopUpButton()
     private let zoomLabel = NSTextField(labelWithString: "100 %")
 
@@ -148,6 +149,8 @@ final class SettingsWindowController: NSWindowController {
         wideLayoutCheckbox.action = #selector(wideLayoutToggled(_:))
         dockBadgeCheckbox.target = self
         dockBadgeCheckbox.action = #selector(dockBadgeToggled(_:))
+        vpnCheckbox.target = self
+        vpnCheckbox.action = #selector(vpnToggled(_:))
 
         // 4. Zoom & Start Page
         let zoomTitle = NSTextField(labelWithString: "Standard-Zoom:")
@@ -220,6 +223,7 @@ final class SettingsWindowController: NSWindowController {
             d2,
             makeSectionHeader("APP-INTEGRATION"),
             dockBadgeCheckbox,
+            vpnCheckbox,
             startRow,
             d3,
             makeSectionHeader("ERWEITERT"),
@@ -280,6 +284,7 @@ final class SettingsWindowController: NSWindowController {
         wideLayoutCheckbox.state = prefs.wideLayoutEnabled ? .on : .off
         wideLayoutCheckbox.isEnabled = prefs.cleanCSSEnabled
         dockBadgeCheckbox.state = prefs.showDockBadge ? .on : .off
+        vpnCheckbox.state = prefs.autoConnectVPN ? .on : .off
 
         let pct = Int(round(prefs.pageZoom * 100))
         zoomLabel.stringValue = "\(pct) %"
@@ -319,6 +324,10 @@ final class SettingsWindowController: NSWindowController {
 
     @objc private func wideLayoutToggled(_ sender: NSButton) {
         Preferences.shared.wideLayoutEnabled = (sender.state == .on)
+    }
+
+    @objc private func vpnToggled(_ sender: NSButton) {
+        Preferences.shared.autoConnectVPN = (sender.state == .on)
     }
 
     @objc private func dockBadgeToggled(_ sender: NSButton) {
