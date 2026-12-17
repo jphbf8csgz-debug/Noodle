@@ -1,0 +1,11 @@
+# Build-Ergebnisse
+*.app/
+*.dmg
+build/
+.build/
+
+# Syncthing / macOS
+*.sync-conflict-*
+.stfolder
+.stignore
+.DS_Store
