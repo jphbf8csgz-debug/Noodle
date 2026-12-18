@@ -2206,13 +2206,12 @@ html[data-hda-clean="true"] .content-item-container.unread {
    !important verwenden.
    -------------------------------------------------------------------------- */
 
-/* #1 Aktivitäts-Navigation unten: Pfeile sichtbar machen, Leiste nicht mehr über den Inhalt legen */
-html[data-hda-clean="true"] body #page .activity-navigation {
-    position: static !important;
-    bottom: auto !important;
-    margin: 24px 0 8px 0 !important;
-    padding: 6px 10px !important;
-    border-radius: var(--hda-radius-md) !important;
+/* #1 Aktivitäts-Navigation unten: h_da baut sie als schwebende „Pille“ (position: fixed,
+   innere .row mit top:-30px, absolut positionierte Pfeile). Die Pille bleibt, wir sorgen nur
+   für Platz unter dem Inhalt und sichtbare Pfeile. */
+html[data-hda-clean="true"] body.pagelayout-incourse #region-main,
+html[data-hda-clean="true"] body.pagelayout-incourse #page-content {
+    padding-bottom: 96px !important;
 }
 
 html[data-hda-clean="true"] body #page .activity-navigation a#prev-activity-link,
@@ -2359,3 +2358,14 @@ html[data-hda-clean="true"] body #region-main .no-overflow pre {
     white-space: pre-wrap !important;
     overflow-wrap: anywhere !important;
 }
+
+/* Kursindex-Leiste: h_da setzt eigene Menüpunkte hart auf color: black !important
+   (helle Variante nur mit h_das eigenem Dark Mode, den die App abschaltet). */
+html[data-hda-clean="true"] body #hda_custom-menu-section .courseindex-link,
+html[data-hda-clean="true"] body #hda_custom-menu-section .courseindex-link *,
+html[data-hda-clean="true"] body [id^="hda_custom"] .courseindex-link,
+html[data-hda-clean="true"] body [id^="hda_custom"] .courseindex-link *,
+html[data-hda-clean="true"] body #courseindex .courseindex-section-title .courseindex-link {
+    color: var(--hda-text-primary) !important;
+}
+
