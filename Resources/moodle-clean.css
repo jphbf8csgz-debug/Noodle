@@ -2369,3 +2369,38 @@ html[data-hda-clean="true"] body #courseindex .courseindex-section-title .course
     color: var(--hda-text-primary) !important;
 }
 
+
+/* Nachbesserung 18.12.: Aktivitäts-Navigation (Pfeile, mittlerer Zurück-Pfeil mit Glow) */
+html[data-hda-clean="true"] body #page .activity-navigation .float-start a span,
+html[data-hda-clean="true"] body #page .activity-navigation .float-end a span {
+    color: var(--hda-text-secondary) !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+}
+
+html[data-hda-clean="true"] body #page .activity-navigation *,
+html[data-hda-clean="true"] body #page .activity-navigation *::before,
+html[data-hda-clean="true"] body #page .activity-navigation *::after {
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+html[data-hda-clean="true"] body #page .activity-navigation .icon,
+html[data-hda-clean="true"] body #page .activity-navigation i[class*="fa-"],
+html[data-hda-clean="true"] body #page .activity-navigation button:not(.btn-primary) {
+    color: var(--hda-text-primary) !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Radio-Buttons und Checkboxen: gewählter Zustand klar sichtbar, auch wenn deaktiviert */
+html[data-hda-clean="true"] body input[type="radio"],
+html[data-hda-clean="true"] body input[type="checkbox"] {
+    accent-color: var(--hda-accent) !important;
+}
+
+html[data-hda-clean="true"] body input[type="radio"]:checked:disabled,
+html[data-hda-clean="true"] body input[type="checkbox"]:checked:disabled,
+html[data-hda-clean="true"] body .form-check-input:checked:disabled {
+    opacity: 0.85 !important;
+}
