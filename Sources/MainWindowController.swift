@@ -203,13 +203,13 @@ final class MainWindowController: NSWindowController, NSToolbarDelegate, NSWindo
             item.toolTip = "Kurs-Switcher & Schnellbefehle (⌘K)"
 
         case .quickNav:
-            let labels = ["Dashboard", "Kurse", "Kalender", "Nachrichten"]
+            let labels = ["Dashboard", "Kurse", "Kalender", "Nachrichten", "Motion Pictures"]
             let seg = NSSegmentedControl(labels: labels, trackingMode: .selectOne, target: self, action: #selector(handleQuickNav(_:)))
             seg.segmentStyle = .texturedRounded
             quickNavControl = seg
             item.view = seg
             item.label = "Schnellzugriff"
-            item.toolTip = "Direkt zu Dashboard (⌘2), Kursen (⌘3), Kalender (⌘4) oder Nachrichten (⌘5)"
+            item.toolTip = "Direkt zu Dashboard (⌘2), Kursen (⌘3), Kalender (⌘4), Nachrichten (⌘5) oder den Motion-Pictures-Kursen (⌘7)"
 
         case .login:
             let btn = NSButton(
@@ -659,6 +659,7 @@ final class MainWindowController: NSWindowController, NSToolbarDelegate, NSWindo
         case 1: webManager.load(url: Preferences.myCoursesURL)
         case 2: webManager.load(url: Preferences.calendarURL)
         case 3: webManager.load(url: Preferences.messagesURL)
+        case 4: webManager.load(url: Preferences.motionPicturesURL)
         default: break
         }
     }
@@ -762,7 +763,10 @@ final class MainWindowController: NSWindowController, NSToolbarDelegate, NSWindo
         // Sync active segment highlight with current Moodle path
         if let quickNavControl {
             let path = webManager.webView.url?.path ?? ""
-            if path == "/my/" || path == "/my/index.php" {
+            let query = webManager.webView.url?.query ?? ""
+            if path.hasPrefix("/course/index.php") && query.contains("categoryid=347") {
+                quickNavControl.selectedSegment = 4
+            } else if path == "/my/" || path == "/my/index.php" {
                 quickNavControl.selectedSegment = 0
             } else if path.hasPrefix("/my/courses.php") || path.hasPrefix("/course/") {
                 quickNavControl.selectedSegment = 1

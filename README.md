@@ -31,7 +31,7 @@ Ein schneller, nativer macOS-Wrapper (Swift + AppKit + WebKit) für **[https://l
 | `⌘⇧\` | Alle Tabs in der Übersicht anzeigen |
 | `⌘,` | Einstellungen öffnen (Design, Akzentfarbe, Layout, Zoom) |
 | `⌘⇧L` | Natives Anmeldefenster (Apple Passwörter / Touch ID) |
-| `⌘1` – `⌘6` | Startseite / Dashboard / Meine Kurse / Kalender / Nachrichten / Notenübersicht |
+| `⌘1` – `⌘7` | Startseite / Dashboard / Meine Kurse / Kalender / Nachrichten / Notenübersicht / Motion-Pictures-Kurse |
 | `⌘[` / `⌘]` | Zurück / Vorwärts |
 | `⌘R` / `⌘⇧R` | Seite neu laden / CSS live neu laden |
 | `⌘⇧C` | Clean CSS ein-/ausschalten (Original-Vergleich) |
