@@ -33,6 +33,8 @@ private final class WeakScriptMessageProxy: NSObject, WKScriptMessageHandler {
             switch action {
             case "openNativeLogin":
                 target.handleBridgeOpenNativeLogin()
+            case "retryConnection":
+                NotificationCenter.default.post(name: VPNManager.retryNotification, object: nil)
             case "updateUnreadCount":
                 if let total {
                     target.handleBridgeUnreadCount(total)
@@ -242,6 +244,38 @@ final class WebViewManager: NSObject, WKNavigationDelegate, WKUIDelegate {
     func load(url: URL) {
         let request = URLRequest(url: url, cachePolicy: .useProtocolCachePolicy, timeoutInterval: 30)
         webView.load(request)
+    }
+
+    /// Native Status-Seite statt weißer Fläche (z. B. wenn Moodle ohne VPN nicht erreichbar ist).
+    func showStatusPage(title: String, message: String, isWorking: Bool) {
+        func esc(_ t: String) -> String {
+            t.replacingOccurrences(of: "&", with: "&amp;")
+                .replacingOccurrences(of: "<", with: "&lt;")
+                .replacingOccurrences(of: ">", with: "&gt;")
+                .replacingOccurrences(of: "\n", with: "<br>")
+        }
+        let accent = Preferences.shared.currentAccentNSColor.usingColorSpace(.sRGB) ?? .systemBlue
+        let accentHex = String(format: "#%02X%02X%02X",
+                               Int(accent.redComponent * 255), Int(accent.greenComponent * 255), Int(accent.blueComponent * 255))
+        let spinner = isWorking ? "<div class=\"spin\"></div>" : ""
+        let button = isWorking ? "" : "<button onclick=\"window.webkit.messageHandlers.hdaBridge.postMessage({action:'retryConnection'})\">Erneut versuchen</button>"
+        let html = """
+        <!DOCTYPE html><html><head><meta charset="utf-8"><style>
+        :root { color-scheme: light dark; }
+        body { margin:0; height:100vh; display:flex; align-items:center; justify-content:center;
+               font: 14px -apple-system, system-ui, sans-serif; background: Canvas; color: CanvasText; }
+        .card { max-width: 460px; text-align:center; padding: 32px; }
+        h1 { font-size: 20px; font-weight: 600; margin: 16px 0 8px; }
+        p { opacity: 0.72; line-height: 1.5; margin: 0 0 20px; }
+        button { font: inherit; font-weight: 550; padding: 7px 18px; border-radius: 8px; border: none;
+                 background: \(accentHex); color: white; cursor: pointer; }
+        .spin { width: 28px; height: 28px; margin: 0 auto; border-radius: 50%;
+                border: 3px solid rgba(128,128,128,0.25); border-top-color: \(accentHex);
+                animation: r .9s linear infinite; }
+        @keyframes r { to { transform: rotate(360deg); } }
+        </style></head><body><div class="card">\(spinner)<h1>\(esc(title))</h1><p>\(esc(message))</p>\(button)</div></body></html>
+        """
+        webView.loadHTMLString(html, baseURL: nil)
     }
 
     func downloadCurrentResource() {

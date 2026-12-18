@@ -116,6 +116,7 @@ final class Preferences {
         static let customAccentHex = "hda.customAccentHex"
         static let startPage = "hda.startPage"
         static let cachedCourses = "hda.cachedCourses"
+        static let autoConnectVPN = "hda.autoConnectVPN"
     }
 
     private init() {
@@ -128,7 +129,8 @@ final class Preferences {
             Keys.pageZoom: 1.0,
             Keys.accentPreset: AccentPreset.blue.rawValue,
             Keys.customAccentHex: "#0066CC",
-            Keys.startPage: StartPageOption.dashboard.rawValue
+            Keys.startPage: StartPageOption.dashboard.rawValue,
+            Keys.autoConnectVPN: true
         ])
     }
 
@@ -161,6 +163,14 @@ final class Preferences {
         get { defaults.bool(forKey: Keys.wideLayoutEnabled) }
         set {
             defaults.set(newValue, forKey: Keys.wideLayoutEnabled)
+            notifyChange()
+        }
+    }
+
+    var autoConnectVPN: Bool {
+        get { defaults.bool(forKey: Keys.autoConnectVPN) }
+        set {
+            defaults.set(newValue, forKey: Keys.autoConnectVPN)
             notifyChange()
         }
     }
