@@ -264,6 +264,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         navMenu.addItem(withTitle: "Kalender", action: #selector(goCalendar), keyEquivalent: "4")
         navMenu.addItem(withTitle: "Nachrichten", action: #selector(goMessages), keyEquivalent: "5")
         navMenu.addItem(withTitle: "Notenübersicht", action: #selector(goGrades), keyEquivalent: "6")
+        navMenu.addItem(withTitle: "Motion-Pictures-Kurse", action: #selector(goMotionPictures), keyEquivalent: "7")
         navMenuItem.submenu = navMenu
         mainMenu.addItem(navMenuItem)
 
@@ -483,6 +484,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     @objc private func goMessages() {
         activeController?.webManager.load(url: Preferences.messagesURL)
+    }
+
+    @objc private func goMotionPictures() {
+        activeController?.webManager.load(url: Preferences.motionPicturesURL)
     }
 
     @objc private func goGrades() {

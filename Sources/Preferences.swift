@@ -101,6 +101,7 @@ final class Preferences {
     nonisolated static let calendarURL = URL(string: "https://lernen.h-da.de/calendar/view.php")!
     nonisolated static let messagesURL = URL(string: "https://lernen.h-da.de/message/index.php")!
     nonisolated static let gradesURL = URL(string: "https://lernen.h-da.de/grade/report/overview/index.php")!
+    nonisolated static let motionPicturesURL = URL(string: "https://lernen.h-da.de/course/index.php?categoryid=347")!
     nonisolated static let courseSearchURL = URL(string: "https://lernen.h-da.de/course/search.php")!
 
     private let defaults = UserDefaults.standard

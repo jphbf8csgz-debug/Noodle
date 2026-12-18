@@ -154,6 +154,7 @@ final class QuickSwitcherView: NSVisualEffectView, NSTextFieldDelegate, NSTableV
             QuickSwitcherItem(icon: "calendar", title: "Kalender & Abgabetermine", subtitle: "lernen.h-da.de/calendar/view.php", action: .openURL(Preferences.calendarURL)),
             QuickSwitcherItem(icon: "bubble.left.and.bubble.right.fill", title: "Nachrichten", subtitle: "Moodle-Mitteilungen öffnen", action: .openURL(Preferences.messagesURL)),
             QuickSwitcherItem(icon: "chart.bar.doc.horizontal.fill", title: "Notenübersicht (Bewertungen)", subtitle: "Alle Kursbewertungen anzeigen", action: .openURL(Preferences.gradesURL)),
+            QuickSwitcherItem(icon: "film.stack", title: "Motion-Pictures-Kurse", subtitle: "Kursbereich Bachelor Motion Pictures (⌘7)", action: .openURL(Preferences.motionPicturesURL)),
             QuickSwitcherItem(icon: "house.fill", title: "Moodle-Startseite", subtitle: "lernen.h-da.de", action: .openURL(Preferences.baseURL)),
             QuickSwitcherItem(icon: "gearshape.fill", title: "Einstellungen öffnen…", subtitle: "Akzentfarbe, Layout, Fokus-Modus (⌘,)", action: .openSettings),
             QuickSwitcherItem(icon: "sparkles", title: "Aufgeräumtes CSS ein-/ausschalten", subtitle: "Mit Original-Design vergleichen (⌘⇧C)", action: .toggleCleanCSS),
