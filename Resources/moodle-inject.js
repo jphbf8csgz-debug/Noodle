@@ -225,6 +225,17 @@
         }
     }
 
+    // Leere Aktivitätskopf-Boxen (ohne Text, Bilder oder Bedienelemente) markieren,
+    // damit das CSS sie ausblenden kann (Quiz, Forum, Board ohne Beschreibung).
+    function markEmptyActivityHeaders() {
+        const headers = document.querySelectorAll("#page .activity-header");
+        headers.forEach(function (el) {
+            const hasText = (el.textContent || "").trim().length > 0;
+            const hasMedia = !!el.querySelector("img, svg, video, iframe, button, input, select, a[href]");
+            el.classList.toggle("hda-empty", !hasText && !hasMedia);
+        });
+    }
+
     let maintenanceTimer = null;
     function scheduleMaintenance() {
         if (maintenanceTimer) clearTimeout(maintenanceTimer);
@@ -233,6 +244,7 @@
             if (state.clean && state.theme === "dark") {
                 fixDarkModeInlineColors();
             }
+            markEmptyActivityHeaders();
             reportUnreadCount();
             harvestEnrolledCourses();
         }, 160);
@@ -266,6 +278,7 @@
         neutralizeHdaDarkmode();
         requestAnimationFrame(function () {
             fixDarkModeInlineColors();
+            markEmptyActivityHeaders();
             refreshNavbarOverflow();
             reportUnreadCount();
             harvestEnrolledCourses();

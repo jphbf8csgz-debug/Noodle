@@ -34,7 +34,7 @@ html[data-hda-clean="true"][data-hda-theme="light"] {
 
     --hda-text-primary: #14171f;
     --hda-text-secondary: #535c6b;
-    --hda-text-muted: #788292;
+    --hda-text-muted: #6b7483;
     --hda-text-on-accent: #ffffff;
 
     --hda-border: rgba(15, 23, 42, 0.09);
@@ -108,7 +108,7 @@ html[data-hda-clean="true"][data-hda-theme="dark"] {
 
     --hda-text-primary: #f1f3f7;
     --hda-text-secondary: #a2aab8;
-    --hda-text-muted: #767f90;
+    --hda-text-muted: #8a93a4;
     --hda-text-on-accent: #ffffff;
 
     --hda-border: rgba(255, 255, 255, 0.09);
@@ -2199,3 +2199,208 @@ html[data-hda-clean="true"] .content-item-container.unread {
     background-color: var(--hda-accent-subtle) !important;
 }
 
+
+/* --------------------------------------------------------------------------
+   99. BEFUNDE AUS DEM MOODLE-CRAWL (17.12.2026, docs/crawl/2026-12-17-css-befunde.md)
+   Bewusst am Ende und mit hoher Spezifität, weil die h_da-Regeln hier ebenfalls
+   !important verwenden.
+   -------------------------------------------------------------------------- */
+
+/* #1 Aktivitäts-Navigation unten: h_da baut sie als schwebende „Pille“ (position: fixed,
+   innere .row mit top:-30px, absolut positionierte Pfeile). Die Pille bleibt, wir sorgen nur
+   für Platz unter dem Inhalt und sichtbare Pfeile. */
+html[data-hda-clean="true"] body.pagelayout-incourse #region-main,
+html[data-hda-clean="true"] body.pagelayout-incourse #page-content {
+    padding-bottom: 96px !important;
+}
+
+html[data-hda-clean="true"] body #page .activity-navigation a#prev-activity-link,
+html[data-hda-clean="true"] body #page .activity-navigation a#next-activity-link,
+html[data-hda-clean="true"] body #page .activity-navigation .btn.btn-link {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--bs-link-color) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html[data-hda-clean="true"] body #page .activity-navigation a#prev-activity-link:hover,
+html[data-hda-clean="true"] body #page .activity-navigation a#next-activity-link:hover {
+    background-color: var(--hda-bg-hover) !important;
+}
+
+html[data-hda-clean="true"] body #page .activity-navigation .larrow,
+html[data-hda-clean="true"] body #page .activity-navigation .rarrow {
+    color: inherit !important;
+    background: transparent !important;
+}
+
+/* #2 Kein h_da-Orange mehr in Haupt- und Kursnavigation */
+html[data-hda-clean="true"] body ul.nav.more-nav > li.nav-item > a.nav-link,
+html[data-hda-clean="true"] body ul.nav.more-nav.nav-tabs > li.nav-item > a.nav-link {
+    color: var(--hda-text-secondary) !important;
+    border-bottom-color: transparent !important;
+}
+
+html[data-hda-clean="true"] body ul.nav.more-nav > li.nav-item > a.nav-link.active,
+html[data-hda-clean="true"] body ul.nav.more-nav > li.nav-item > a.nav-link[aria-current="true"],
+html[data-hda-clean="true"] body ul.nav.more-nav > li.nav-item > a.nav-link[aria-current="page"] {
+    color: var(--hda-text-primary) !important;
+    background-color: var(--hda-bg-active) !important;
+    font-weight: 600 !important;
+}
+
+html[data-hda-clean="true"] body ul.nav.more-nav > li.nav-item > a.nav-link:hover {
+    color: var(--hda-text-primary) !important;
+    background-color: var(--hda-bg-hover) !important;
+}
+
+/* #3 Auswahlknopf in der tertiären Navigation (z. B. Bewertungen) */
+html[data-hda-clean="true"] body nav.tertiary-navigation-selector .dropdown.select-menu > .btn.dropdown-toggle,
+html[data-hda-clean="true"] body .tertiary-navigation .dropdown.select-menu > .btn.dropdown-toggle {
+    background: var(--hda-bg-subtle) !important;
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-primary) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    border-radius: var(--hda-radius-sm) !important;
+    box-shadow: none !important;
+}
+
+/* #4 Such-Buttons (Forum, Glossar, Wiki) und Checkboxen */
+html[data-hda-clean="true"] body form.simplesearchform .btn.btn-submit.search-icon,
+html[data-hda-clean="true"] body .simplesearchform .btn-submit {
+    background: var(--hda-accent) !important;
+    background-color: var(--hda-accent) !important;
+    border-color: var(--hda-accent) !important;
+    color: var(--hda-text-on-accent) !important;
+}
+
+html[data-hda-clean="true"] body .form-check-input {
+    border-color: var(--hda-border-strong) !important;
+}
+
+html[data-hda-clean="true"] body .form-check-input:checked {
+    background-color: var(--hda-accent) !important;
+    border-color: var(--hda-accent) !important;
+}
+
+/* #5 Kurssuche: Treffer, Seitennummern, Kurzname */
+html[data-hda-clean="true"] body a.aalink.coursename span.highlight,
+html[data-hda-clean="true"] body span.highlight {
+    color: inherit !important;
+    background-color: var(--hda-accent-subtle) !important;
+    border-radius: 3px !important;
+    padding: 0 2px !important;
+}
+
+html[data-hda-clean="true"] body ul.pagination .page-item .page-link {
+    color: var(--bs-link-color) !important;
+    background-color: var(--hda-bg-surface) !important;
+    border-color: var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"] body ul.pagination .page-item.active .page-link {
+    color: var(--hda-text-on-accent) !important;
+    background-color: var(--hda-accent) !important;
+    border-color: var(--hda-accent) !important;
+}
+
+html[data-hda-clean="true"] body .coursebox .text-muted .small,
+html[data-hda-clean="true"] body .coursebox span.shortname {
+    color: var(--hda-text-secondary) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* #6/#7 Aktivitätsdaten und Dateidetails lesbar */
+html[data-hda-clean="true"] body .activity-dates .date-item,
+html[data-hda-clean="true"] body .activity-dates .date-item-label,
+html[data-hda-clean="true"] body .activity-afterlink .resourcelinkdetails,
+html[data-hda-clean="true"] body span.resourcelinkdetails,
+html[data-hda-clean="true"] body p.resourcedetails {
+    color: var(--hda-text-secondary) !important;
+}
+
+html[data-hda-clean="true"] body .activity-dates .date-item strong,
+html[data-hda-clean="true"] body .activity-dates .date-item-label strong {
+    color: var(--hda-text-primary) !important;
+}
+
+/* #8 Aktivitäts-Badges */
+html[data-hda-clean="true"] body .activityname .activitybadge.badge {
+    background-color: var(--hda-bg-subtle) !important;
+    color: var(--hda-text-secondary) !important;
+    border: 1px solid var(--hda-border) !important;
+}
+
+/* #9 Primär-Buttons im Dark Mode: etwas dunklerer Grund für lesbaren weißen Text */
+html[data-hda-clean="true"][data-hda-theme="dark"] body .btn-primary,
+html[data-hda-clean="true"][data-hda-theme="dark"] body .calendar .day-number-circle,
+html[data-hda-clean="true"][data-hda-theme="dark"] body .maincalendar .today .day-number-circle {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)) !important;
+}
+
+/* #10 Leere Aktivitätskopf-Box ausblenden (Klasse setzt moodle-inject.js) */
+html[data-hda-clean="true"] body #page .activity-header.hda-empty {
+    display: none !important;
+}
+
+/* Weitere: Forum-Aktionslinks ohne Orange, vorformatierter Text bricht um */
+html[data-hda-clean="true"] body .forumpost .post-actions a.btn-link,
+html[data-hda-clean="true"] body .post-actions a.btn.btn-link {
+    color: var(--bs-link-color) !important;
+}
+
+html[data-hda-clean="true"] body .forumpost pre,
+html[data-hda-clean="true"] body #region-main .no-overflow pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Kursindex-Leiste: h_da setzt eigene Menüpunkte hart auf color: black !important
+   (helle Variante nur mit h_das eigenem Dark Mode, den die App abschaltet). */
+html[data-hda-clean="true"] body #hda_custom-menu-section .courseindex-link,
+html[data-hda-clean="true"] body #hda_custom-menu-section .courseindex-link *,
+html[data-hda-clean="true"] body [id^="hda_custom"] .courseindex-link,
+html[data-hda-clean="true"] body [id^="hda_custom"] .courseindex-link *,
+html[data-hda-clean="true"] body #courseindex .courseindex-section-title .courseindex-link {
+    color: var(--hda-text-primary) !important;
+}
+
+
+/* Nachbesserung 18.12.: Aktivitäts-Navigation (Pfeile, mittlerer Zurück-Pfeil mit Glow) */
+html[data-hda-clean="true"] body #page .activity-navigation .float-start a span,
+html[data-hda-clean="true"] body #page .activity-navigation .float-end a span {
+    color: var(--hda-text-secondary) !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+}
+
+html[data-hda-clean="true"] body #page .activity-navigation *,
+html[data-hda-clean="true"] body #page .activity-navigation *::before,
+html[data-hda-clean="true"] body #page .activity-navigation *::after {
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+html[data-hda-clean="true"] body #page .activity-navigation .icon,
+html[data-hda-clean="true"] body #page .activity-navigation i[class*="fa-"],
+html[data-hda-clean="true"] body #page .activity-navigation button:not(.btn-primary) {
+    color: var(--hda-text-primary) !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Radio-Buttons und Checkboxen: gewählter Zustand klar sichtbar, auch wenn deaktiviert */
+html[data-hda-clean="true"] body input[type="radio"],
+html[data-hda-clean="true"] body input[type="checkbox"] {
+    accent-color: var(--hda-accent) !important;
+}
+
+html[data-hda-clean="true"] body input[type="radio"]:checked:disabled,
+html[data-hda-clean="true"] body input[type="checkbox"]:checked:disabled,
+html[data-hda-clean="true"] body .form-check-input:checked:disabled {
+    opacity: 0.85 !important;
+}
