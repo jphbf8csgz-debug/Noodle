@@ -75,3 +75,7 @@ Zum Bauen brauchst du einen Mac mit den Xcode Command Line Tools (`xcode-select 
   ```zsh
   ./package_dmg.sh
   ```
+
+## Lizenz
+
+Alle Rechte vorbehalten. Der Code ist öffentlich einsehbar, darf aber ohne Erlaubnis nicht kopiert, verändert oder weiterverbreitet werden. Die App aus den [Releases](https://github.com/jphbf8csgz-debug/H-da_Moodle_MakeUp/releases) darfst du für dich selbst nutzen. Details in [LICENSE](LICENSE).
