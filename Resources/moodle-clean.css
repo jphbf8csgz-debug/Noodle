@@ -2018,7 +2018,11 @@ html[data-hda-clean="true"] .fp-repo-items {
 /* YUI dialogs (Dateiauswahl / File Picker, "Datei bearbeiten", Lizenz etc.).
    Moodle core paints .moodle-dialogue-wrap and its parts plain white, which
    clashes with our themed (light) text in Dark Mode. */
-html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-wrap {
+html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-wrap,
+html[data-hda-clean="true"] .moodle-dialogue .moodle-dialogue-wrap,
+html[data-hda-clean="true"] .yui3-panel .yui3-panel-content,
+html[data-hda-clean="true"] .filepicker .yui3-widget-bd,
+html[data-hda-clean="true"] .yui3-panel.moodle-dialogue {
     background-color: var(--hda-bg-elevated) !important;
     border: 1px solid var(--hda-border-strong) !important;
     border-radius: var(--hda-radius-lg) !important;
