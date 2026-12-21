@@ -2015,6 +2015,122 @@ html[data-hda-clean="true"] .fp-repo-items {
     color: var(--hda-text-primary) !important;
 }
 
+/* YUI dialogs (Dateiauswahl / File Picker, "Datei bearbeiten", Lizenz etc.).
+   Moodle core paints .moodle-dialogue-wrap and its parts plain white, which
+   clashes with our themed (light) text in Dark Mode. */
+html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-wrap {
+    background-color: var(--hda-bg-elevated) !important;
+    border: 1px solid var(--hda-border-strong) !important;
+    border-radius: var(--hda-radius-lg) !important;
+    box-shadow: var(--hda-shadow-lg) !important;
+    color: var(--hda-text-primary) !important;
+    overflow: hidden;
+}
+
+html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-hd,
+html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-bd,
+html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-ft,
+html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-content,
+html[data-hda-clean="true"] .moodle-dialogue-base .yui3-widget-hd,
+html[data-hda-clean="true"] .moodle-dialogue-base .yui3-widget-bd,
+html[data-hda-clean="true"] .moodle-dialogue-base .yui3-widget-ft {
+    background-color: transparent !important;
+    color: var(--hda-text-primary) !important;
+    border-color: var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-hd,
+html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-hd h1,
+html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-hd h2,
+html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-hd h3,
+html[data-hda-clean="true"] .moodle-dialogue-base .moodle-dialogue-hd h5 {
+    color: var(--hda-text-primary) !important;
+    font-weight: 600 !important;
+}
+
+html[data-hda-clean="true"] .moodle-dialogue-base label,
+html[data-hda-clean="true"] .moodle-dialogue-base .col-form-label,
+html[data-hda-clean="true"] .moodle-dialogue-base .control-label,
+html[data-hda-clean="true"] .moodle-dialogue-base .fp-saveas label,
+html[data-hda-clean="true"] .moodle-dialogue-base .fp-setauthor label,
+html[data-hda-clean="true"] .moodle-dialogue-base .fp-setlicense label,
+html[data-hda-clean="true"] .moodle-dialogue-base .fp-path label {
+    color: var(--hda-text-secondary) !important;
+}
+
+html[data-hda-clean="true"] .moodle-dialogue-lightbox,
+html[data-hda-clean="true"] .yui3-widget-mask {
+    background-color: rgba(0, 0, 0, 0.45) !important;
+    opacity: 1 !important;
+}
+
+html[data-hda-clean="true"] .moodle-dialogue-base .closebutton {
+    opacity: 0.7;
+}
+
+html[data-hda-clean="true"][data-hda-theme="dark"] .moodle-dialogue-base .closebutton,
+html[data-hda-clean="true"][data-hda-theme="dark"] .moodle-dialogue-base .btn-close {
+    filter: invert(1) grayscale(100%) brightness(180%);
+}
+
+/* File picker body */
+html[data-hda-clean="true"] .file-picker .fp-content,
+html[data-hda-clean="true"] .file-picker .fp-navbar,
+html[data-hda-clean="true"] .file-picker .fp-toolbar,
+html[data-hda-clean="true"] .file-picker .fp-pathbar,
+html[data-hda-clean="true"] .file-picker .fp-upload-form,
+html[data-hda-clean="true"] .file-picker .fp-tableview,
+html[data-hda-clean="true"] .fp-select,
+html[data-hda-clean="true"] .fp-dlg,
+html[data-hda-clean="true"] .fp-msg {
+    background-color: transparent !important;
+    color: var(--hda-text-primary) !important;
+    border-color: var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"] .file-picker .fp-repo-area {
+    border-right: 1px solid var(--hda-border) !important;
+}
+
+html[data-hda-clean="true"] .file-picker .fp-repo a,
+html[data-hda-clean="true"] .file-picker .fp-pathbar a,
+html[data-hda-clean="true"] .file-picker .fp-filename {
+    color: var(--hda-text-primary) !important;
+}
+
+html[data-hda-clean="true"] .file-picker .fp-repo.active,
+html[data-hda-clean="true"] .file-picker .fp-repo:hover {
+    background-color: var(--hda-bg-hover) !important;
+    border-radius: var(--hda-radius-sm) !important;
+}
+
+html[data-hda-clean="true"] .fp-iconview .fp-file:hover,
+html[data-hda-clean="true"] .fp-iconview .fp-file:focus,
+html[data-hda-clean="true"] .fp-tableview tr:hover td {
+    background-color: var(--hda-bg-hover) !important;
+}
+
+html[data-hda-clean="true"] .fp-iconview .fp-thumbnail,
+html[data-hda-clean="true"] .fp-select .fp-thumbnail {
+    background-color: var(--hda-bg-subtle) !important;
+    border: 1px solid var(--hda-border) !important;
+    border-radius: var(--hda-radius-md) !important;
+}
+
+/* Monochrome Moodle file-type icons (pix .../f/pdf etc.) become invisible on dark thumbnails */
+html[data-hda-clean="true"][data-hda-theme="dark"] .fp-thumbnail img[src*="/f/"],
+html[data-hda-clean="true"][data-hda-theme="dark"] .fp-icon img[src*="/f/"],
+html[data-hda-clean="true"][data-hda-theme="dark"] .filemanager img[src*="/f/"] {
+    filter: invert(0.88) hue-rotate(180deg);
+}
+
+html[data-hda-clean="true"] .fp-select .fp-fileinfo,
+html[data-hda-clean="true"] .fp-select .fp-fileinfo div,
+html[data-hda-clean="true"] .fp-select .fp-fileinfo .fp-value {
+    color: var(--hda-text-secondary) !important;
+    opacity: 1 !important;
+}
+
 /* Quizzes & Tests (.path-mod-quiz, .que, #mod_quiz_navblock) */
 html[data-hda-clean="true"] .que {
     margin-bottom: 20px !important;
