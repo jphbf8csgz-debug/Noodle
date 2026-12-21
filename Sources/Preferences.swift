@@ -16,13 +16,11 @@ enum ThemeMode: String, CaseIterable {
 }
 
 enum StartPageOption: String, CaseIterable {
-    case dashboard
     case home
     case myCourses
 
     var displayName: String {
         switch self {
-        case .dashboard: return "Dashboard"
         case .home: return "Startseite"
         case .myCourses: return "Meine Kurse"
         }
@@ -30,8 +28,7 @@ enum StartPageOption: String, CaseIterable {
 
     var url: URL {
         switch self {
-        case .dashboard: return Preferences.dashboardURL
-        case .home: return Preferences.baseURL
+        case .home: return Preferences.siteHomeURL
         case .myCourses: return Preferences.myCoursesURL
         }
     }
@@ -96,7 +93,8 @@ final class Preferences {
 
     nonisolated static let baseURL = URL(string: "https://lernen.h-da.de/")!
     nonisolated static let loginURL = URL(string: "https://lernen.h-da.de/login/index.php")!
-    nonisolated static let dashboardURL = URL(string: "https://lernen.h-da.de/my/")!
+    /// Moodle-Startseite ohne automatische Weiterleitung auf die persönliche Startseite.
+    nonisolated static let siteHomeURL = URL(string: "https://lernen.h-da.de/?redirect=0")!
     nonisolated static let myCoursesURL = URL(string: "https://lernen.h-da.de/my/courses.php")!
     nonisolated static let calendarURL = URL(string: "https://lernen.h-da.de/calendar/view.php")!
     nonisolated static let messagesURL = URL(string: "https://lernen.h-da.de/message/index.php")!
@@ -130,7 +128,7 @@ final class Preferences {
             Keys.pageZoom: 1.0,
             Keys.accentPreset: AccentPreset.blue.rawValue,
             Keys.customAccentHex: "#0066CC",
-            Keys.startPage: StartPageOption.dashboard.rawValue,
+            Keys.startPage: StartPageOption.myCourses.rawValue,
             Keys.autoConnectVPN: true
         ])
     }
@@ -216,7 +214,8 @@ final class Preferences {
     }
 
     var startPage: StartPageOption {
-        get { StartPageOption(rawValue: defaults.string(forKey: Keys.startPage) ?? "dashboard") ?? .dashboard }
+        // Ältere Einstellung "dashboard" (bei der h_da abgeschaltet) fällt auf Meine Kurse zurück.
+        get { StartPageOption(rawValue: defaults.string(forKey: Keys.startPage) ?? "") ?? .myCourses }
         set {
             defaults.set(newValue.rawValue, forKey: Keys.startPage)
             notifyChange()

@@ -29,7 +29,7 @@ Voraussetzung: macOS 13 (Ventura) oder neuer.
 - **Native macOS-Tabs (`⌘T`):**
   - Echte macOS-Tableiste (`+`-Button, `⌘T`, `⌘W`, `⌃⇥`, `⌘⇧\`), bereinigte Tab-Titel ohne „| Moodlekurse der Hochschule Darmstadt“-Ballast sowie `⌘`-Klick / Mittelklick zum Öffnen interner Moodle-Links in neuen Tabs.
 - **Spotlight-artiger Kurs-Switcher (`⌘K`):**
-  - Schnellsuche über deine eingeschriebenen Moodle-Kurse (automatisch erkannt & gecacht) sowie Direktbefehle (Dashboard, Kalender, Nachrichten, Notenübersicht, Einstellungen, Theme-Wechsel). Mit `⏎` im aktuellen Tab oder `⌘⏎` im neuen Tab öffnen.
+  - Schnellsuche über deine eingeschriebenen Moodle-Kurse (automatisch erkannt & gecacht) sowie Direktbefehle (Startseite, Meine Kurse, Kalender, Nachrichten, Notenübersicht, Einstellungen, Theme-Wechsel). Mit `⏎` im aktuellen Tab oder `⌘⏎` im neuen Tab öffnen.
 - **Einstellungen (`⌘,`) & frei wählbare Akzentfarbe:**
   - Natives Einstellungsfenster mit **6 Farb-Presets** (*macOS Blau*, *h_da Orange*, *Indigo*, *Smaragd*, *Beere*, *Schiefer*) plus freiem macOS-Farbwähler (`NSColorWell`), **Breitem Seitenlayout** (bis `1440px` für große Monitore), **Fokus-Modus**, **Standard-Zoom**, **Startseiten-Auswahl** und Schnellzugriff auf `custom.css`.
 - **Live-Dock-Badge:**
@@ -49,7 +49,7 @@ Voraussetzung: macOS 13 (Ventura) oder neuer.
 | `⌘⇧\` | Alle Tabs in der Übersicht anzeigen |
 | `⌘,` | Einstellungen öffnen (Design, Akzentfarbe, Layout, Zoom) |
 | `⌘⇧L` | Natives Anmeldefenster (Apple Passwörter / Touch ID) |
-| `⌘1` – `⌘7` | Startseite / Dashboard / Meine Kurse / Kalender / Nachrichten / Notenübersicht / Motion-Pictures-Kurse |
+| `⌘1` – `⌘7` | Startseite / – / Meine Kurse / Kalender / Nachrichten / Notenübersicht / Motion-Pictures-Kurse |
 | `⌘[` / `⌘]` | Zurück / Vorwärts |
 | `⌘R` / `⌘⇧R` | Seite neu laden / CSS live neu laden |
 | `⌘⇧C` | Clean CSS ein-/ausschalten (Original-Vergleich) |
