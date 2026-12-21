@@ -25,7 +25,7 @@ final class SettingsWindowController: NSWindowController {
             backing: .buffered,
             defer: false
         )
-        window.title = "h_da Moodle — Einstellungen"
+        window.title = "Noodle — Einstellungen"
         window.isReleasedWhenClosed = false
         window.center()
 

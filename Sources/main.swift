@@ -145,7 +145,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         // 1. App Menu
         let appMenuItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "Über h_da Moodle", action: #selector(showAbout), keyEquivalent: "")
+        appMenu.addItem(withTitle: "Über Noodle", action: #selector(showAbout), keyEquivalent: "")
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Einstellungen…", action: #selector(openSettings), keyEquivalent: ",")
         let customCSSItem = appMenu.addItem(withTitle: "Eigenes CSS (custom.css) bearbeiten…", action: #selector(editCustomCSS), keyEquivalent: "")
@@ -154,13 +154,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Cache & Cookies zurücksetzen…", action: #selector(resetWebsiteData), keyEquivalent: "")
         appMenu.addItem(.separator())
-        let hideItem = appMenu.addItem(withTitle: "h_da Moodle ausblenden", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        let hideItem = appMenu.addItem(withTitle: "Noodle ausblenden", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         hideItem.keyEquivalentModifierMask = [.command]
         let hideOthers = appMenu.addItem(withTitle: "Andere ausblenden", action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
         hideOthers.keyEquivalentModifierMask = [.command, .option]
         appMenu.addItem(withTitle: "Alle einblenden", action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "h_da Moodle beenden", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Noodle beenden", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appMenuItem.submenu = appMenu
         mainMenu.addItem(appMenuItem)
 
@@ -322,9 +322,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     @objc private func showAbout() {
         let alert = NSAlert()
-        alert.messageText = "h_da Moodle (Version 2.0)"
+        alert.messageText = "Noodle (Version 2.0)"
         alert.informativeText = """
         Nativer macOS-Wrapper für lernen.h-da.de mit aufgeräumtem Light- & Dark-Mode CSS, nativen Tabs (⌘T), Kurs-Switcher (⌘K), Apple-Passwörter-Login (⌘⇧L), frei wählbarer Akzentfarbe (⌘,) und Live-Dock-Badge.
+
+        Inoffizielles Projekt, nicht mit der Hochschule Darmstadt oder Moodle Pty Ltd verbunden.
         """
         alert.addButton(withTitle: "OK")
         alert.runModal()
@@ -345,7 +347,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     @objc private func resetWebsiteData() {
         let alert = NSAlert()
         alert.messageText = "Cache & Cookies zurücksetzen?"
-        alert.informativeText = "Dadurch wirst du bei h_da Moodle abgemeldet und zwischengespeicherte Webseitendaten sowie die gecachte Kursliste werden gelöscht."
+        alert.informativeText = "Dadurch wirst du bei Moodle abgemeldet und zwischengespeicherte Webseitendaten sowie die gecachte Kursliste werden gelöscht."
         alert.alertStyle = .warning
         alert.addButton(withTitle: "Zurücksetzen")
         alert.addButton(withTitle: "Abbrechen")

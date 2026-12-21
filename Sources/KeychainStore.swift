@@ -20,7 +20,7 @@ enum KeychainStore {
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecAttrAccount as String: accountKey,
-            kSecAttrLabel as String: "h_da Moodle (lernen.h-da.de)",
+            kSecAttrLabel as String: "Noodle (lernen.h-da.de)",
             kSecValueData as String: data,
             kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlocked
         ]

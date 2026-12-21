@@ -4,12 +4,12 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 chmod +x "${ROOT_DIR}/package_dmg.sh" 2>/dev/null || true
 
-APP_NAME="h_da Moodle"
+APP_NAME="Noodle"
 SOURCE_APP="${ROOT_DIR}/${APP_NAME}.app"
-SOURCE_PDF="${ROOT_DIR}/Anleitung - h_da Moodle.pdf"
+SOURCE_PDF="${ROOT_DIR}/Anleitung - Noodle.pdf"
 FINAL_DMG="${ROOT_DIR}/${APP_NAME}.dmg"
 
-STAGE_DIR="/tmp/hda-moodle-dmg-stage"
+STAGE_DIR="/tmp/noodle-dmg-stage"
 DMG_ROOT="${STAGE_DIR}/root"
 BG_DIR="${DMG_ROOT}/.background"
 RW_DMG="${STAGE_DIR}/${APP_NAME}-rw.dmg"
@@ -43,7 +43,7 @@ codesign --verify --deep --strict "${DMG_ROOT}/${APP_NAME}.app"
 ln -s /Applications "${DMG_ROOT}/Applications"
 
 # Benutzerhandbuch beilegen
-TARGET_PDF="${DMG_ROOT}/Anleitung - h_da Moodle.pdf"
+TARGET_PDF="${DMG_ROOT}/Anleitung - Noodle.pdf"
 if [[ -f "${SOURCE_PDF}" ]]; then
     cp "${SOURCE_PDF}" "${TARGET_PDF}"
     xattr -cr "${TARGET_PDF}" || true
@@ -86,6 +86,9 @@ if [[ -x "/usr/bin/SetFile" && -f "${MOUNT_DIR}/.VolumeIcon.icns" ]]; then
     /usr/bin/SetFile -a C "${MOUNT_DIR}" 2>/dev/null || true
 fi
 
+# Fensterhoehe passend zum Hintergrund (ohne Handbuch kuerzer)
+if [[ -f "${TARGET_PDF}" ]]; then WIN_BOTTOM=648; else WIN_BOTTOM=468; fi
+
 /usr/bin/osascript <<EOF
 tell application "Finder"
     tell disk "${APP_NAME}"
@@ -93,7 +96,7 @@ tell application "Finder"
         set current view of container window to icon view
         set toolbar visible of container window to false
         set statusbar visible of container window to false
-        set the bounds of container window to {200, 120, 860, 648}
+        set the bounds of container window to {200, 120, 860, ${WIN_BOTTOM}}
         set viewOptions to the icon view options of container window
         set arrangement of viewOptions to not arranged
         set icon size of viewOptions to 100
@@ -103,7 +106,7 @@ tell application "Finder"
         set position of item "${APP_NAME}.app" of container window to {185, 178}
         set position of item "Applications" of container window to {475, 178}
         try
-            set position of item "Anleitung - h_da Moodle.pdf" of container window to {330, 398}
+            set position of item "Anleitung - Noodle.pdf" of container window to {330, 398}
         end try
 
         -- Versteckte Systemdateien aus dem Sichtbereich schieben (falls versteckte Dateien im Finder aktiv sind)

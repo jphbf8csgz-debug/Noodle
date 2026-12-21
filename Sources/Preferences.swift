@@ -407,7 +407,7 @@ final class Preferences {
         if !FileManager.default.fileExists(atPath: url.path) {
             let template = """
             /* =========================================================================
-               Eigenes Zusatz-CSS für h_da Moodle
+               Eigenes Zusatz-CSS für Noodle
                Speichern und in der App ⌘⇧R drücken, um Änderungen sofort zu sehen!
                ========================================================================= */
 
