@@ -148,14 +148,13 @@ final class QuickSwitcherView: NSVisualEffectView, NSTextFieldDelegate, NSTableV
 
         // 2. Built-in quick navigation & commands
         items.append(contentsOf: [
-            QuickSwitcherItem(icon: "rectangle.grid.2x2.fill", title: "Dashboard", subtitle: "lernen.h-da.de/my/", action: .openURL(Preferences.dashboardURL)),
             QuickSwitcherItem(icon: "books.vertical.fill", title: "Meine Kurse", subtitle: "Alle eingeschriebenen Kurse", action: .openURL(Preferences.myCoursesURL)),
             QuickSwitcherItem(icon: "magnifyingglass", title: "Kurssuche auf Moodle", subtitle: "Neue Kurse suchen & einschreiben", action: .openURL(Preferences.courseSearchURL)),
             QuickSwitcherItem(icon: "calendar", title: "Kalender & Abgabetermine", subtitle: "lernen.h-da.de/calendar/view.php", action: .openURL(Preferences.calendarURL)),
             QuickSwitcherItem(icon: "bubble.left.and.bubble.right.fill", title: "Nachrichten", subtitle: "Moodle-Mitteilungen öffnen", action: .openURL(Preferences.messagesURL)),
             QuickSwitcherItem(icon: "chart.bar.doc.horizontal.fill", title: "Notenübersicht (Bewertungen)", subtitle: "Alle Kursbewertungen anzeigen", action: .openURL(Preferences.gradesURL)),
             QuickSwitcherItem(icon: "film.stack", title: "Motion-Pictures-Kurse", subtitle: "Kursbereich Bachelor Motion Pictures (⌘7)", action: .openURL(Preferences.motionPicturesURL)),
-            QuickSwitcherItem(icon: "house.fill", title: "Moodle-Startseite", subtitle: "lernen.h-da.de", action: .openURL(Preferences.baseURL)),
+            QuickSwitcherItem(icon: "house.fill", title: "Moodle-Startseite", subtitle: "lernen.h-da.de", action: .openURL(Preferences.siteHomeURL)),
             QuickSwitcherItem(icon: "gearshape.fill", title: "Einstellungen öffnen…", subtitle: "Akzentfarbe, Layout, Fokus-Modus (⌘,)", action: .openSettings),
             QuickSwitcherItem(icon: "sparkles", title: "Aufgeräumtes CSS ein-/ausschalten", subtitle: "Mit Original-Design vergleichen (⌘⇧C)", action: .toggleCleanCSS),
             QuickSwitcherItem(icon: "circle.lefthalf.filled", title: "Design wechseln (System / Hell / Dunkel)", subtitle: "Aktuell: \(Preferences.shared.themeMode.displayName)", action: .cycleTheme)

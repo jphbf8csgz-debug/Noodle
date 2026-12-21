@@ -259,7 +259,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         navMenu.addItem(withTitle: "Vorwärts", action: #selector(goForward), keyEquivalent: "]")
         navMenu.addItem(.separator())
         navMenu.addItem(withTitle: "Startseite", action: #selector(goHome), keyEquivalent: "1")
-        navMenu.addItem(withTitle: "Dashboard", action: #selector(goDashboard), keyEquivalent: "2")
         navMenu.addItem(withTitle: "Meine Kurse", action: #selector(goMyCourses), keyEquivalent: "3")
         navMenu.addItem(withTitle: "Kalender", action: #selector(goCalendar), keyEquivalent: "4")
         navMenu.addItem(withTitle: "Nachrichten", action: #selector(goMessages), keyEquivalent: "5")
@@ -467,11 +466,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     @objc private func goHome() {
-        activeController?.webManager.load(url: Preferences.baseURL)
-    }
-
-    @objc private func goDashboard() {
-        activeController?.webManager.load(url: Preferences.dashboardURL)
+        activeController?.webManager.load(url: Preferences.siteHomeURL)
     }
 
     @objc private func goMyCourses() {
