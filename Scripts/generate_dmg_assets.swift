@@ -13,11 +13,12 @@ final class DMGBackgroundView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         let w = bounds.width   // 660
 
-        // 1. Deep Dark Graphite Base Gradient
+        // 1. Heller Grundverlauf: Finder beschriftet Icons im hellen Modus schwarz,
+        //    auf dunklem Grund waeren die Namen kaum lesbar.
         let baseGrad = NSGradient(colors: [
-            NSColor(srgbRed: 0.075, green: 0.084, blue: 0.115, alpha: 1.0),
-            NSColor(srgbRed: 0.095, green: 0.108, blue: 0.148, alpha: 1.0),
-            NSColor(srgbRed: 0.065, green: 0.072, blue: 0.098, alpha: 1.0)
+            NSColor(srgbRed: 0.965, green: 0.955, blue: 0.940, alpha: 1.0),
+            NSColor(srgbRed: 0.945, green: 0.935, blue: 0.955, alpha: 1.0),
+            NSColor(srgbRed: 0.925, green: 0.920, blue: 0.950, alpha: 1.0)
         ])!
         baseGrad.draw(in: bounds, angle: 90)
 
@@ -47,7 +48,7 @@ final class DMGBackgroundView: NSView {
         let titleText = "Noodle"
         let titleAttrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.systemFont(ofSize: 22, weight: .bold),
-            .foregroundColor: NSColor.white,
+            .foregroundColor: NSColor(srgbRed: 0.11, green: 0.11, blue: 0.18, alpha: 1.0),
             .kern: -0.4
         ]
         let titleAttrStr = NSAttributedString(string: titleText, attributes: titleAttrs)
@@ -78,7 +79,7 @@ final class DMGBackgroundView: NSView {
 
         let subStr = NSAttributedString(string: "Ziehe die App zum Installieren in den Programme-Ordner", attributes: [
             .font: NSFont.systemFont(ofSize: 12.5, weight: .regular),
-            .foregroundColor: NSColor(white: 1.0, alpha: 0.66)
+            .foregroundColor: NSColor(white: 0.0, alpha: 0.58)
         ])
         let subSz = subStr.size()
         subStr.draw(at: NSPoint(x: (w - subSz.width) / 2, y: 55))
@@ -91,9 +92,9 @@ final class DMGBackgroundView: NSView {
 
         let leftCard = NSRect(x: 185 - cardW / 2, y: cardY, width: cardW, height: cardH)
         let leftPath = NSBezierPath(roundedRect: leftCard, xRadius: 22, yRadius: 22)
-        NSColor(white: 1.0, alpha: 0.045).setFill()
+        NSColor(white: 1.0, alpha: 0.55).setFill()
         leftPath.fill()
-        NSColor(white: 1.0, alpha: 0.11).setStroke()
+        NSColor(white: 0.0, alpha: 0.08).setStroke()
         leftPath.lineWidth = 1.0
         leftPath.stroke()
 
@@ -115,7 +116,7 @@ final class DMGBackgroundView: NSView {
         for dx in [-44.0, -32.0, 32.0, 44.0] {
             let alpha = abs(dx) > 38 ? 0.18 : 0.34
             let dot = NSBezierPath(ovalIn: NSRect(x: arrowCX + dx - 2.5, y: arrowCY - 2.5, width: 5, height: 5))
-            NSColor(white: 1.0, alpha: alpha).setFill()
+            NSColor(white: 0.0, alpha: alpha).setFill()
             dot.fill()
         }
 
@@ -123,11 +124,11 @@ final class DMGBackgroundView: NSView {
         let circleRect = NSRect(x: arrowCX - circleR, y: arrowCY - circleR, width: circleR * 2, height: circleR * 2)
         let circlePath = NSBezierPath(ovalIn: circleRect)
         let pillGrad = NSGradient(colors: [
-            NSColor(srgbRed: 1.0, green: 1.0, blue: 1.0, alpha: 0.12),
-            NSColor(srgbRed: 1.0, green: 1.0, blue: 1.0, alpha: 0.05)
+            NSColor(white: 1.0, alpha: 0.95),
+            NSColor(white: 0.96, alpha: 0.95)
         ])!
         pillGrad.draw(in: circlePath, angle: 90)
-        NSColor(white: 1.0, alpha: 0.20).setStroke()
+        NSColor(white: 0.0, alpha: 0.12).setStroke()
         circlePath.lineWidth = 1.0
         circlePath.stroke()
 
@@ -141,7 +142,7 @@ final class DMGBackgroundView: NSView {
         arrow.lineCapStyle = .round
         arrow.lineJoinStyle = .round
         arrow.lineWidth = 2.2
-        NSColor(white: 1.0, alpha: 0.90).setStroke()
+        NSColor(white: 0.0, alpha: 0.65).setStroke()
         arrow.stroke()
 
         // 6. Bottom Divider & Handbook Section
@@ -150,13 +151,13 @@ final class DMGBackgroundView: NSView {
         let div = NSBezierPath()
         div.move(to: NSPoint(x: 76, y: divY))
         div.line(to: NSPoint(x: w - 76, y: divY))
-        NSColor(white: 1.0, alpha: 0.08).setStroke()
+        NSColor(white: 0.0, alpha: 0.08).setStroke()
         div.lineWidth = 1.0
         div.stroke()
 
         let docHeader = NSAttributedString(string: "DOKUMENTATION & SCHNELLREFERENZ", attributes: [
             .font: NSFont.systemFont(ofSize: 9.5, weight: .semibold),
-            .foregroundColor: NSColor(white: 1.0, alpha: 0.42),
+            .foregroundColor: NSColor(white: 0.0, alpha: 0.45),
             .kern: 1.1
         ])
         let dhSz = docHeader.size()
@@ -166,7 +167,7 @@ final class DMGBackgroundView: NSView {
 
 func renderBackgroundPNG(scale: CGFloat, outPath: String) {
     let logicalW: CGFloat = 660
-    let logicalH: CGFloat = 500
+    let logicalH: CGFloat = hasHandbook ? 500 : 320
     let pxW = Int(logicalW * scale)
     let pxH = Int(logicalH * scale)
 

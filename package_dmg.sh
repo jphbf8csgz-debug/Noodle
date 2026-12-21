@@ -86,6 +86,9 @@ if [[ -x "/usr/bin/SetFile" && -f "${MOUNT_DIR}/.VolumeIcon.icns" ]]; then
     /usr/bin/SetFile -a C "${MOUNT_DIR}" 2>/dev/null || true
 fi
 
+# Fensterhoehe passend zum Hintergrund (ohne Handbuch kuerzer)
+if [[ -f "${TARGET_PDF}" ]]; then WIN_BOTTOM=648; else WIN_BOTTOM=468; fi
+
 /usr/bin/osascript <<EOF
 tell application "Finder"
     tell disk "${APP_NAME}"
@@ -93,7 +96,7 @@ tell application "Finder"
         set current view of container window to icon view
         set toolbar visible of container window to false
         set statusbar visible of container window to false
-        set the bounds of container window to {200, 120, 860, 648}
+        set the bounds of container window to {200, 120, 860, ${WIN_BOTTOM}}
         set viewOptions to the icon view options of container window
         set arrangement of viewOptions to not arranged
         set icon size of viewOptions to 100
