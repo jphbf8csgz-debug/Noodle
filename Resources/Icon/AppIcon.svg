@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2f5c"/>
+      <stop offset="1" stop-color="#15172e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.62" r="0.5">
+      <stop offset="0" stop-color="#ffb86b" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffb86b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5a5f"/>
+      <stop offset="1" stop-color="#b8283a"/>
+    </linearGradient>
+    <linearGradient id="broth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6b24a"/>
+      <stop offset="1" stop-color="#d9822b"/>
+    </linearGradient>
+    <linearGradient id="stick" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9b97f"/>
+      <stop offset="1" stop-color="#b77a3e"/>
+    </linearGradient>
+    <clipPath id="bowlclip">
+      <path d="M182 560 H842 C842 742 700 860 512 860 C324 860 182 742 182 560 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <!-- steam -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="22" stroke-linecap="round">
+    <path d="M330 420 C300 370 360 330 330 270"/>
+    <path d="M420 360 C390 310 450 270 420 210"/>
+  </g>
+
+  <!-- chopsticks -->
+  <g stroke-linecap="round">
+    <line x1="500" y1="300" x2="880" y2="120" stroke="url(#stick)" stroke-width="30"/>
+    <line x1="510" y1="340" x2="900" y2="190" stroke="url(#stick)" stroke-width="30"/>
+  </g>
+
+  <!-- noodles lifted by chopsticks -->
+  <g fill="none" stroke="#ffe6b0" stroke-width="20" stroke-linecap="round">
+    <path d="M505 315 C470 370 545 410 500 465 C460 515 530 545 500 585"/>
+    <path d="M540 305 C505 365 580 405 535 460 C495 510 565 545 540 585"/>
+    <path d="M575 295 C540 355 615 400 570 455 C530 505 600 545 575 585"/>
+  </g>
+
+  <!-- broth surface -->
+  <ellipse cx="512" cy="560" rx="330" ry="62" fill="url(#broth)"/>
+  <!-- noodles in bowl -->
+  <g fill="none" stroke="#ffe6b0" stroke-width="18" stroke-linecap="round">
+    <path d="M250 560 C300 525 340 595 390 560 C440 525 480 595 530 560"/>
+    <path d="M300 585 C350 550 390 615 440 585 C490 550 520 610 560 590"/>
+  </g>
+  <!-- toppings: egg + nori + scallion -->
+  <ellipse cx="690" cy="555" rx="62" ry="34" fill="#fffaf0"/>
+  <ellipse cx="695" cy="553" rx="30" ry="17" fill="#ffb627"/>
+  <rect x="740" y="470" width="62" height="100" rx="8" fill="#1f3b2d" transform="rotate(14 771 520)"/>
+  <g fill="#7ed957">
+    <circle cx="455" cy="540" r="9"/><circle cx="480" cy="575" r="8"/><circle cx="610" cy="575" r="9"/><circle cx="350" cy="545" r="8"/>
+  </g>
+
+  <!-- bowl body -->
+  <path d="M170 560 H854 C854 752 706 878 512 878 C318 878 170 752 170 560 Z" fill="url(#bowl)"/>
+  <!-- wave pattern -->
+  <g clip-path="url(#bowlclip)" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="14" stroke-linecap="round">
+    <path d="M150 690 q45 -40 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0"/>
+    <path d="M150 760 q45 -40 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0"/>
+  </g>
+  <!-- rim -->
+  <ellipse cx="512" cy="560" rx="342" ry="22" fill="none" stroke="#ffd7d9" stroke-opacity="0.65" stroke-width="12"/>
+  <!-- foot -->
+  <rect x="402" y="866" width="220" height="34" rx="17" fill="#8f1d2e"/>
+</svg>

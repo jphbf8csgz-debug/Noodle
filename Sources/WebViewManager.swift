@@ -137,7 +137,7 @@ final class WebViewManager: NSObject, WKNavigationDelegate, WKUIDelegate {
                 t = String(t.dropFirst(prefix.count))
             }
         }
-        return t.isEmpty ? "h_da Moodle" : t
+        return t.isEmpty ? "Noodle" : t
     }
 
     private func setupObservers() {
@@ -512,7 +512,7 @@ final class WebViewManager: NSObject, WKNavigationDelegate, WKUIDelegate {
     ) {
         Task { @MainActor in
             let alert = NSAlert()
-            alert.messageText = "h_da Moodle"
+            alert.messageText = "Noodle"
             alert.informativeText = message
             alert.addButton(withTitle: "OK")
             if let window = webView.window {
@@ -532,7 +532,7 @@ final class WebViewManager: NSObject, WKNavigationDelegate, WKUIDelegate {
     ) {
         Task { @MainActor in
             let alert = NSAlert()
-            alert.messageText = "h_da Moodle"
+            alert.messageText = "Noodle"
             alert.informativeText = message
             alert.addButton(withTitle: "OK")
             alert.addButton(withTitle: "Abbrechen")
@@ -556,7 +556,7 @@ final class WebViewManager: NSObject, WKNavigationDelegate, WKUIDelegate {
     ) {
         Task { @MainActor in
             let alert = NSAlert()
-            alert.messageText = "h_da Moodle"
+            alert.messageText = "Noodle"
             alert.informativeText = prompt
             alert.addButton(withTitle: "OK")
             alert.addButton(withTitle: "Abbrechen")

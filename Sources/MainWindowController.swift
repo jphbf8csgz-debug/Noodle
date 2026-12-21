@@ -74,8 +74,8 @@ final class MainWindowController: NSWindowController, NSToolbarDelegate, NSWindo
             defer: false
         )
         window.minSize = NSSize(width: 780, height: 540)
-        window.title = "h_da Moodle"
-        window.tab.title = "h_da Moodle"
+        window.title = "Noodle"
+        window.tab.title = "Noodle"
         window.titleVisibility = .hidden
         window.toolbarStyle = .unified
         window.tabbingMode = .preferred

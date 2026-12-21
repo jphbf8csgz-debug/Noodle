@@ -21,7 +21,7 @@ final class LoginSheetController: NSObject, NSTextFieldDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "Bei h_da Moodle anmelden"
+        window.title = "Bei Moodle anmelden"
         window.isReleasedWhenClosed = false
         self.sheetWindow = window
 
@@ -43,7 +43,7 @@ final class LoginSheetController: NSObject, NSTextFieldDelegate {
             iconView.heightAnchor.constraint(equalToConstant: 44)
         ])
 
-        let titleLabel = NSTextField(labelWithString: "Bei h_da Moodle anmelden")
+        let titleLabel = NSTextField(labelWithString: "Bei Moodle anmelden")
         titleLabel.font = NSFont.systemFont(ofSize: 16, weight: .semibold)
 
         let subtitleLabel = NSTextField(wrappingLabelWithString: "Klicke in Benutzername oder Kennwort, um Apple Passwörter (Touch ID / Automatisch ausfüllen) zu nutzen.")

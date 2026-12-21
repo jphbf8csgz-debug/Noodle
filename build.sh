@@ -2,9 +2,9 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
-APP_NAME="h_da Moodle"
+APP_NAME="Noodle"
 FINAL_BUNDLE="${ROOT_DIR}/${APP_NAME}.app"
-STAGE_ROOT="/tmp/hda-moodle-build-stage"
+STAGE_ROOT="/tmp/noodle-build-stage"
 STAGE_BUNDLE="${STAGE_ROOT}/${APP_NAME}.app"
 CONTENTS_DIR="${STAGE_BUNDLE}/Contents"
 MACOS_DIR="${CONTENTS_DIR}/MacOS"
@@ -54,10 +54,10 @@ for ARCH in arm64 x86_64; do
         -framework WebKit \
         -framework Security \
         "${SOURCES[@]}" \
-        -o "${STAGE_ROOT}/hdaMoodle-${ARCH}"
-    ARCH_BINARIES+=("${STAGE_ROOT}/hdaMoodle-${ARCH}")
+        -o "${STAGE_ROOT}/Noodle-${ARCH}"
+    ARCH_BINARIES+=("${STAGE_ROOT}/Noodle-${ARCH}")
 done
-lipo -create "${ARCH_BINARIES[@]}" -output "${MACOS_DIR}/hdaMoodle"
+lipo -create "${ARCH_BINARIES[@]}" -output "${MACOS_DIR}/Noodle"
 rm -f "${ARCH_BINARIES[@]}"
 
 echo "==> Signiere App-Bundle (Ad-hoc) ..."

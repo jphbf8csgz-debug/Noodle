@@ -55,7 +55,7 @@ func renderIcon(pixelSize: Int) -> Data {
     ctx.fillPath()
     ctx.restoreGState()
 
-    // Clip to macOS squircle and draw the full-bleed Dark Mode Moodle artwork
+    // Clip to macOS squircle and draw the full-bleed app artwork
     ctx.saveGState()
     ctx.addPath(squirclePath)
     ctx.clip()

@@ -1,4 +1,6 @@
-# h_da Moodle — Nativer macOS-Wrapper (v2.0)
+# Noodle — inoffizieller macOS-Client für das Moodle der h_da (v2.0)
+
+<img src="Resources/AppIconSource.png" alt="Noodle-App-Icon" width="128">
 
 Ein schneller, nativer macOS-Wrapper (Swift + AppKit + WebKit) für **[https://lernen.h-da.de](https://lernen.h-da.de)** mit komplett überarbeitetem Light- & Dark-Mode CSS im modernen macOS-Stil.
 
@@ -6,14 +8,14 @@ Ein schneller, nativer macOS-Wrapper (Swift + AppKit + WebKit) für **[https://l
 
 ## Download
 
-**[⬇ h_da Moodle herunterladen (DMG)](https://github.com/jphbf8csgz-debug/H-da_Moodle_MakeUp/releases/latest/download/h_da-Moodle.dmg)** · [alle Versionen](https://github.com/jphbf8csgz-debug/H-da_Moodle_MakeUp/releases)
+**[⬇ Noodle herunterladen (DMG)](https://github.com/jphbf8csgz-debug/H-da_Moodle_MakeUp/releases/latest/download/Noodle.dmg)** · [alle Versionen](https://github.com/jphbf8csgz-debug/H-da_Moodle_MakeUp/releases)
 
 Voraussetzung: macOS 13 (Ventura) oder neuer.
 
-1. DMG öffnen und **h_da Moodle** in den Ordner **Programme** ziehen.
+1. DMG öffnen und **Noodle** in den Ordner **Programme** ziehen.
 2. Die App ist nicht bei Apple notarisiert. Beim ersten Start meldet macOS deshalb, dass die App nicht geprüft werden kann. So öffnest du sie trotzdem:
-   - **Systemeinstellungen → Datenschutz & Sicherheit**, ganz nach unten scrollen und bei „h_da Moodle“ auf **Dennoch öffnen** klicken, oder
-   - im Terminal: `xattr -dr com.apple.quarantine "/Applications/h_da Moodle.app"`
+   - **Systemeinstellungen → Datenschutz & Sicherheit**, ganz nach unten scrollen und bei „Noodle“ auf **Dennoch öffnen** klicken, oder
+   - im Terminal: `xattr -dr com.apple.quarantine "/Applications/Noodle.app"`
 3. Mit deinem h_da-Account anmelden. Deine Zugangsdaten bleiben auf deinem Mac (Cookies im App-Container, optional im macOS-Schlüsselbund) und gehen nur an die h_da selbst (Moodle-Login bzw. VPN-Anmeldung).
 
 **Hinweis zum VPN:** Wenn Moodle nur über das h_da-VPN erreichbar ist, kann die App das VPN über den [Cisco Secure Client](https://vpn.h-da.de) automatisch verbinden (abschaltbar in den Einstellungen, `⌘,`). Dafür müssen der Cisco Secure Client installiert und deine Zugangsdaten im Schlüsselbund gespeichert sein.
@@ -71,7 +73,7 @@ Zum Bauen brauchst du einen Mac mit den Xcode Command Line Tools (`xcode-select 
   ```zsh
   ./install.sh
   ```
-- **Installer-Disk-Image (`h_da Moodle.dmg`) erstellen** (für ein neues Release unter dem Namen `h_da-Moodle.dmg` hochladen, damit der Download-Link oben passt):
+- **Installer-Disk-Image (`Noodle.dmg`) erstellen** (für ein neues Release unter genau diesem Namen hochladen, damit der Download-Link oben passt):
   ```zsh
   ./package_dmg.sh
   ```

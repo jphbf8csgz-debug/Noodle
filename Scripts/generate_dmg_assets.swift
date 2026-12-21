@@ -4,6 +4,9 @@ import Foundation
 // Usage:
 // swift generate_dmg_assets.swift <app_icon_png_or_icns> <out_bg_1x.png> <out_bg_2x.png> [optional_pdf_to_iconize]
 
+// Handbuch-Bereich nur zeichnen, wenn ein PDF beigelegt wird.
+let hasHandbook = CommandLine.arguments.count > 4 && FileManager.default.fileExists(atPath: CommandLine.arguments[4])
+
 final class DMGBackgroundView: NSView {
     override var isFlipped: Bool { true }
 
@@ -20,7 +23,7 @@ final class DMGBackgroundView: NSView {
 
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
 
-        // 2. Subtle Ambient Radial Glows (Warm Moodle Amber left, macOS Blue right)
+        // 2. Subtle Ambient Radial Glows (Warm amber left, macOS Blue right)
         func drawRadialGlow(cx: CGFloat, cy: CGFloat, radius: CGFloat, r: CGFloat, g: CGFloat, b: CGFloat, alpha: CGFloat) {
             let cs = CGColorSpace(name: CGColorSpace.sRGB)!
             let colors = [
@@ -41,7 +44,7 @@ final class DMGBackgroundView: NSView {
         drawRadialGlow(cx: 330, cy: 398, radius: 150, r: 0.45, g: 0.55, b: 0.78, alpha: 0.08)
 
         // 3. Header Title + v2.0 Pill + Subtitle
-        let titleText = "h_da Moodle"
+        let titleText = "Noodle"
         let titleAttrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.systemFont(ofSize: 22, weight: .bold),
             .foregroundColor: NSColor.white,
@@ -142,6 +145,7 @@ final class DMGBackgroundView: NSView {
         arrow.stroke()
 
         // 6. Bottom Divider & Handbook Section
+        guard hasHandbook else { return }
         let divY: CGFloat = 304
         let div = NSBezierPath()
         div.move(to: NSPoint(x: 76, y: divY))

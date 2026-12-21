@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
-APP_NAME="h_da Moodle.app"
+APP_NAME="Noodle.app"
 SOURCE_APP="${ROOT_DIR}/${APP_NAME}"
 TARGET_APP="/Applications/${APP_NAME}"
 
@@ -17,4 +17,4 @@ cp -R "${SOURCE_APP}" "${TARGET_APP}"
 xattr -cr "${TARGET_APP}"
 codesign --force --deep --sign - "${TARGET_APP}" >/dev/null 2>&1 || true
 echo "==> Installiert: ${TARGET_APP}"
-echo "Du kannst die App jetzt über Spotlight (\"h_da Moodle\") oder den Programme-Ordner starten."
+echo "Du kannst die App jetzt über Spotlight (\"Noodle\") oder den Programme-Ordner starten."
